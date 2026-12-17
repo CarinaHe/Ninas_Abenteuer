@@ -190,10 +190,10 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
   <div class="anzeige">
     <div>Zeit <b id="kzZeit">0 s</b></div>
     <div>Herzen <b id="kzHerz"></b></div>
-    <div>Katze <b id="kzKatze">gesucht</b></div>
+    <div>Jerry <b id="kzKatze">gesucht</b></div>
   </div>
   <div class="szene">
-    <svg id="kzSvg" viewBox="0 0 1080 540" role="img" aria-label="Hinterhöfe von der Seite: Nina mit Rucksack klettert über Mauern und sucht eine Katze, in den Höfen schlafen Hunde">
+    <svg id="kzSvg" viewBox="0 0 1080 540" role="img" aria-label="Hinterhöfe von der Seite: Nina mit Rucksack klettert über Mauern und sucht die Katze Jerry, in den Höfen schlafen Hunde">
       <rect width="1080" height="540" fill="#bfe3f5"/>
       <g id="kzHimmel"></g>
       <g id="kzWelt"><g id="kzHinten"></g><g id="kzFest"></g><g id="kzDaheim"></g><g id="kzKatzeG"></g><g id="kzHunde"></g><g id="kzNina"></g><g id="kzVorne"></g></g>
@@ -203,7 +203,7 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
     <div class="deckblatt" id="kzStart">
       <div class="zettel">
         <h2>Katzenrally</h2>
-        <p>Danas Katze ist wieder einmal ausgebüxt! Irgendwo in den Hinterhöfen versteckt sie sich. Nina muss die Katze finden und zurück in Danas Haus bringen. Aber Vorsicht: In den Höfen schlafen Hunde! Am besten drüberspringen, denn wenn Nina einen Hund berührt, weckt sie ihn auf und kann gebissen werden.</p>
+        <p>Danas Katze Jerry ist wieder einmal ausgebüxt! Irgendwo in den Hinterhöfen versteckt sie sich. Nina muss Jerry finden und zurück in Danas Haus bringen. Aber Vorsicht: In den Höfen schlafen Hunde! Am besten drüberspringen, denn wenn Nina einen Hund berührt, weckt sie ihn auf und kann gebissen werden.</p>
         <button class="knopf" id="kzLos">Los geht's</button>
         <p class="klein" style="margin:10px 0 0">Einmal Pfeil rechts oder links (D/A) drücken, dann rennt Nina von selbst los. Springen: Pfeil hoch, W oder Leertaste. Anhalten: Pfeil runter. Gegen eine Mauer springen: Nina zieht sich hoch. Am Handy: Pfeilknopf antippen zum Losrennen, nochmal antippen zum Anhalten.</p>
       </div>
@@ -239,7 +239,7 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
     <div class="deckblatt" id="vStart">
       <div class="zettel">
         <h2>Überleben im Straßenverkehr</h2>
-        <p>Nina muss mit dem Lieferwagen quer durch die Stadt zur Kundschaft. Bei Rot stehen bleiben, bei Grün fahren, und vor allem: Fußgänger am Zebrastreifen nicht übersehen! Drei Strafzettel, und es geht zur Nachschulung.</p>
+        <p>Nina muss mit dem Lieferwagen quer durch die Stadt zur Kundschaft. Bei Rot stehen bleiben, bei Grün fahren, und vor allem: es sollen so viel wie möglich Fußgänger am Zebrastreifen überleben! Drei Strafzettel, und es geht zur Nachschulung.</p>
         <button class="knopf" id="vLos">Los geht's</button>
         <p class="klein" style="margin:10px 0 0">Gas: Pfeil rechts oder hoch (D, W). Bremsen: Pfeil links oder runter (A, S) oder Leertaste. Am Handy: die zwei Knöpfe unter dem Bild.</p>
       </div>
@@ -936,10 +936,10 @@ const KZ_TEMPO = 270;          // Lauftempo von Nina
 const KZ_SPRUNG = 640;         // Sprungkraft
 const KZ_HERZEN = 3;           // so oft darf ein Hund Nina erwischen
 const KZ_HUND_TEMPO = 235;     // Lauftempo der Hunde
-const KZ_RUFEN = ["Katze? Wo bist du?", "Katzeee!", "Komm raus, Katze!", "Pss pss pss…"];
-const KZ_GEFUNDEN = "Hab dich, Katze! Ab in den Rucksack!";
+const KZ_RUFEN = ["Jerry? Wo bist du?", "Jerryyy!", "Komm raus, Jerry!", "Pss pss pss…"];
+const KZ_GEFUNDEN = "Hab dich, Jerry! Ab in den Rucksack!";
 const KZ_HUNDE_WACH = "Ups… der ist jetzt wach!";
-const KZ_AUA = ["Aua!", "Weg da, Hund!", "Ich hab nur die Katze!"];
+const KZ_AUA = ["Aua!", "Weg da, Hund!", "Ich will nur Jerry!"];
 const KZ_HUND = ["Wuff!", "Wuff wuff!", "Grrr…", "WAU!"];
 const KZ_SCHLAF = "Psst… drüberspringen, nicht aufwecken!";
 // ================= ENDE ANPASSEN =================
@@ -1062,7 +1062,7 @@ const KATZEN = (() => {
       if (i >= 2 && i % 2 === 0) {
         const el = document.createElementNS(NS, "g"); el.innerHTML = hundBild(); $("kzHunde").appendChild(el);
         const hx = i % 2 ? b - 90 : a + 90;
-        hunde.push({el, x: hx, min: a + 40, max: b - 40, dir: -1, wach: false, lauf: 0, bellT: Math.random() * 2, hop: 0});
+        hunde.push({el, x: hx, min: a + 90, max: b - 90, dir: -1, wach: false, lauf: 0, bellT: Math.random() * 2, hop: 0});
       }
     });
     $("kzHinten").innerHTML = hinten; $("kzFest").innerHTML = ""; $("kzVorne").innerHTML = vorne;
@@ -1077,7 +1077,7 @@ const KATZEN = (() => {
     anzeige(); zeichne(0);
     $("kzStart").hidden = false; $("kzEnde").hidden = true;
   }
-  function start() { reset(); $("kzStart").hidden = true; modus = "spiel"; blasen.n = {text: "Katze? Wo steckst du?", rest: 2.2}; }
+  function start() { reset(); $("kzStart").hidden = true; modus = "spiel"; blasen.n = {text: "Jerry? Wo steckst du?", rest: 2.2}; }
   function anzeige() {
     $("kzZeit").textContent = Math.floor(zeit) + " s";
     $("kzHerz").innerHTML = Array.from({length: KZ_HERZEN}, (_, i) => '<span class="zettelchen' + (i < herzen ? "" : " leer") + '">♥</span>').join("");
@@ -1092,14 +1092,14 @@ const KATZEN = (() => {
       if (!hatKatze) {
         const d = Math.hypot(p.x - katze.x, p.y - katze.y);
         if (d < 280) { katze.miauT = (katze.miauT || 0) - dt; if (katze.miauT <= 0) { katze.miauT = 2.4; blasen.k = {text: "Miau!", rest: 1.1}; } }
-        if (Math.abs(p.x - katze.x) < 42 && Math.abs(p.y - katze.y) < 50) {
+        if (Math.abs(p.x - katze.x) < 55 && p.y > katze.y - 110 && p.y - PH < katze.y) {
           hatKatze = true; $("kzKopfImSack").setAttribute("opacity", 1); $("kzKatzeG").innerHTML = "";
           blasen.n = {text: KZ_GEFUNDEN, rest: 2.2}; blasen.k = {text: "Miau!?", rest: 1};
           effekt("kzFx", katze.x - cam, katze.y - 70, "♥", "#e8385f");
           anzeige();
         }
       } else if (p.x < 290) {
-        modus = "da"; endT = 0; blasen.n = {text: "Daheim! Rein mit dir, Katze!", rest: 999};
+        modus = "da"; endT = 0; blasen.n = {text: "Daheim! Rein mit dir, Jerry!", rest: 999};
         // die Katze springt aus dem Rucksack und sitzt vor Danas Tür
         $("kzKopfImSack").setAttribute("opacity", 0);
         $("kzDaheim").innerHTML = '<g transform="translate(210,' + BODEN + ') scale(-1,1)">' + KATZE + '</g>';
@@ -1133,7 +1133,7 @@ const KATZEN = (() => {
           blasen.n = {text: zufall(KZ_AUA), rest: 1.4};
           effekt("kzFx", p.x - cam, p.y - 120, "Wuff!", "#5a3825");
           anzeige();
-          if (herzen <= 0) { modus = "verloren"; endT = 0; blasen.n = {text: "Katze, nein!", rest: 999}; blasen.k = {text: "Miau!", rest: 2}; $("kzKopfImSack").setAttribute("opacity", 0); }
+          if (herzen <= 0) { modus = "verloren"; endT = 0; blasen.n = {text: "Jerry, nein!", rest: 999}; blasen.k = {text: "Miau!", rest: 2}; $("kzKopfImSack").setAttribute("opacity", 0); }
         }
       }
       redeT -= dt;
@@ -1190,11 +1190,11 @@ const KATZEN = (() => {
     modus = "ende";
     if (ok) {
       markiere("katzen");
-      $("kzEndtitel").textContent = "Die Katze ist in Sicherheit!";
-      $("kzEndtext").textContent = "Nach " + Math.round(zeit) + " Sekunden ist die Katze wieder sicher in Danas Haus" + (herzen === KZ_HERZEN ? ", und kein Hund hat Nina erwischt" : ", trotz " + (KZ_HERZEN - herzen) + "-mal Hundegebell am Hosenbein") + ". Super, Nina!";
+      $("kzEndtitel").textContent = "Jerry ist in Sicherheit!";
+      $("kzEndtext").textContent = "Nach " + Math.round(zeit) + " Sekunden ist Jerry wieder sicher in Danas Haus" + (herzen === KZ_HERZEN ? ", und kein Hund hat Nina erwischt" : ", trotz " + (KZ_HERZEN - herzen) + "-mal Hundegebell am Hosenbein") + ". Super, Nina!";
     } else {
       $("kzEndtitel").textContent = "Die Hunde waren schneller!";
-      $("kzEndtext").textContent = "Vor lauter Gebell ist die Katze aus dem Rucksack gesprungen und wieder verschwunden. Nochmal?";
+      $("kzEndtext").textContent = "Vor lauter Gebell ist Jerry aus dem Rucksack gesprungen und wieder verschwunden. Nochmal?";
     }
     $("kzEnde").hidden = false; $("kzNochmal").focus();
   }
