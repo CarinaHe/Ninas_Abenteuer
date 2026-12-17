@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Super Nina Bros.</title>
-<meta name="claude:search" content="Super Nina Bros.: Startseite einer kleinen Browserspiel-Sammlung. Die gezeichnete Figur Nina mit schwarzen, wuscheligen, hochgesteckten Locken steht mit Schraubenschlüssel und rotem Werkzeugkoffer auf einer Sommerwiese, dahinter ein Haus mit Photovoltaik auf dem Dach und ein roter Lieferwagen. Verspielter, handgezeichneter Stil auf gelbem Grund. Spiele: Kabel im Rohbau richtig im Schaltkasten anklemmen; mit dem Lieferwagen von oben durch die Stadt fahren, an Ampeln halten und Fußgänger am Zebrastreifen nicht übersehen.">
+<meta name="claude:search" content="Super Nina Bros.: Startseite einer kleinen Browserspiel-Sammlung. Die gezeichnete Figur Nina mit schwarzen, wuscheligen, hochgesteckten Locken steht mit Schraubenschlüssel und rotem Werkzeugkoffer auf einer Sommerwiese, dahinter ein Haus mit Photovoltaik auf dem Dach und ein roter Lieferwagen. Verspielter, handgezeichneter Stil auf gelbem Grund. Spiele: Katze in Hinterhöfen suchen, über schlafende Hunde springen; Kabel im Rohbau richtig im Schaltkasten anklemmen; mit dem Lieferwagen von oben durch die Stadt fahren, an Ampeln halten und Fußgänger am Zebrastreifen nicht übersehen.">
 <style>:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
@@ -72,6 +72,11 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
 #kbSvg [data-ende],#kbSvg [data-sich]{cursor:pointer}
 .kbWahl{animation:kbPuls .8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
 @keyframes kbPuls{50%{transform:scale(1.25)}}
+.tasten{max-width:1200px;margin:12px auto 0;display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:12px}
+.tasten button{background:var(--karte);color:var(--ink);border:2px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink);font-size:24px;font-weight:800;min-height:72px;touch-action:none;user-select:none;-webkit-user-select:none}
+.tasten #kzSprung{background:#3aa6a0;color:#fff;font-size:20px}
+.tasten button.an{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink);filter:brightness(.9)}
+@media (min-width:900px) and (pointer:fine){.tasten{display:none}}
 @media (max-width:600px){.szene{border-radius:12px}.zettel p{font-size:15px}}
 @media (min-width:900px) and (pointer:fine){.pedale,.hilfe{display:none}.szene,.anzeige{max-width:min(1200px,calc((100vh - 200px) * 2))}}
 @media (min-width:900px) and (pointer:fine){[data-v=kabel] .szene,[data-v=kabel] .anzeige,[data-v=kabel] .hinweis{max-width:min(1200px,calc((100vh - 250px) * 1.46))}}
@@ -132,7 +137,7 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
     <div class="kapitel">
       <button class="kap" data-ziel="verkehr" disabled><span class="nr">Das erste Abenteuer</span><b>Überleben im Straßenverkehr</b><span class="txt"></span></button>
       <button class="kap" data-ziel="kabel" disabled><span class="nr">Das zweite Abenteuer</span><b>Kabelsalat</b><span class="txt"></span></button>
-      <button class="kap" data-ziel="katzen" disabled><span class="nr">Das dritte Abenteuer</span><b>Katzenrally</b><span class="txt">Kommt bald…</span></button>
+      <button class="kap" data-ziel="katzen" disabled><span class="nr">Das dritte Abenteuer</span><b>Katzenrally</b><span class="txt"></span></button>
     </div>
     <button class="knopf zart" id="zumTitel" style="margin-top:22px">Zur Startseite</button>
   </div>
@@ -181,6 +186,44 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
   <p class="hinweis" id="kbHinweis">Tippe ein Kabelende im Schaltkasten an.</p>
 </section>
 
+<section data-v="katzen">
+  <div class="anzeige">
+    <div>Zeit <b id="kzZeit">0 s</b></div>
+    <div>Herzen <b id="kzHerz"></b></div>
+    <div>Katze <b id="kzKatze">gesucht</b></div>
+  </div>
+  <div class="szene">
+    <svg id="kzSvg" viewBox="0 0 1080 540" role="img" aria-label="Hinterhöfe von der Seite: Nina mit Rucksack klettert über Mauern und sucht eine Katze, in den Höfen schlafen Hunde">
+      <rect width="1080" height="540" fill="#bfe3f5"/>
+      <g id="kzHimmel"></g>
+      <g id="kzWelt"><g id="kzHinten"></g><g id="kzFest"></g><g id="kzDaheim"></g><g id="kzKatzeG"></g><g id="kzHunde"></g><g id="kzNina"></g><g id="kzVorne"></g></g>
+      <g id="kzBlasen"></g>
+      <g id="kzFx"></g>
+    </svg>
+    <div class="deckblatt" id="kzStart">
+      <div class="zettel">
+        <h2>Katzenrally</h2>
+        <p>Danas Katze ist wieder einmal ausgebüxt! Irgendwo in den Hinterhöfen versteckt sie sich. Nina muss die Katze finden und zurück in Danas Haus bringen. Aber Vorsicht: In den Höfen schlafen Hunde! Am besten drüberspringen, denn wenn Nina einen Hund berührt, weckt sie ihn auf und kann gebissen werden.</p>
+        <button class="knopf" id="kzLos">Los geht's</button>
+        <p class="klein" style="margin:10px 0 0">Einmal Pfeil rechts oder links (D/A) drücken, dann rennt Nina von selbst los. Springen: Pfeil hoch, W oder Leertaste. Anhalten: Pfeil runter. Gegen eine Mauer springen: Nina zieht sich hoch. Am Handy: Pfeilknopf antippen zum Losrennen, nochmal antippen zum Anhalten.</p>
+      </div>
+    </div>
+    <div class="deckblatt" id="kzEnde" hidden>
+      <div class="zettel">
+        <h2 id="kzEndtitel"></h2>
+        <p id="kzEndtext"></p>
+        <button class="knopf" id="kzNochmal">Nochmal</button> <button class="knopf zart" data-ueber>Zu den Abenteuern</button>
+      </div>
+    </div>
+  </div>
+  <div class="tasten">
+    <button id="kzLinks" aria-label="nach links">←</button>
+    <button id="kzSprung">Springen</button>
+    <button id="kzRechts" aria-label="nach rechts">→</button>
+  </div>
+  <p class="hilfe">Am Handy am besten quer halten.</p>
+</section>
+
 <section data-v="verkehr">
   <div class="anzeige">
     <div>Zeit <b id="vZeit">0 s</b></div>
@@ -196,7 +239,7 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
     <div class="deckblatt" id="vStart">
       <div class="zettel">
         <h2>Überleben im Straßenverkehr</h2>
-        <p>Nina muss mit dem Lieferwagen quer durch die Stadt zur Kundschaft. Bei Rot stehen bleiben, bei Grün fahren, und vor allem: Fußgänger am Zebrastreifen nicht übersehen! Die tauchen gerne ganz plötzlich auf. Drei Strafzettel, und es geht zur Nachschulung.</p>
+        <p>Nina muss mit dem Lieferwagen quer durch die Stadt zur Kundschaft. Bei Rot stehen bleiben, bei Grün fahren, und vor allem: Fußgänger am Zebrastreifen nicht übersehen! Drei Strafzettel, und es geht zur Nachschulung.</p>
         <button class="knopf" id="vLos">Los geht's</button>
         <p class="klein" style="margin:10px 0 0">Gas: Pfeil rechts oder hoch (D, W). Bremsen: Pfeil links oder runter (A, S) oder Leertaste. Am Handy: die zwei Knöpfe unter dem Bild.</p>
       </div>
@@ -300,7 +343,7 @@ function figurNinaVorne(p = "v") {
     '<path d="M-13-136q-6 6-3 12q4 6-1 11q-5 5-1 10q3 3 0 6" stroke="' + c.haar + '" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
   );
 }
-function figurNina(p = "n") {
+function figurNina(p = "n", mitWerkzeug = true) {
   const c = NINA, s = S;
   const locke = (x, y, r) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c.haar + '"' + s + '/>';
   const kringel = (x, y) => '<path d="M' + x + ' ' + y + 'q4-3 5 1t-4 3" stroke="' + c.glanz + '" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
@@ -343,7 +386,7 @@ function figurNina(p = "n") {
     '<circle cx="3" cy="-127" r="2.6" fill="#f29a9a" opacity=".55"/>' +
     '<path d="M5-125.5q4 3 7.5 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>' +
     // vorderer Arm (winkt)
-    '<g id="' + p + 'Arm">' + schraubenschluessel() + muskelArm(c) + '</g>'
+    '<g id="' + p + 'Arm">' + (mitWerkzeug ? schraubenschluessel() : '') + muskelArm(c) + '</g>'
   );
 }
 
@@ -752,7 +795,7 @@ const KABEL = (() => {
     '<rect x="304" y="536" width="844" height="262" rx="8" fill="#eef0f3" stroke="#6b7080" stroke-width="2"/>' +
     '<rect x="318" y="652" width="816" height="12" fill="#9aa0b5" stroke="#6b7080" stroke-width="1.5"/>' +
     '<text x="1140" y="568" text-anchor="end" font-family="Caveat,cursive" font-size="24" fill="#6b7080">Schaltkasten</text>';
-  $("kbNina").innerHTML = '<g transform="translate(150,808) scale(1.55)">' + figurNina("kb") + '</g>';
+  $("kbNina").innerHTML = '<g transform="translate(150,808) scale(1.55)">' + figurNina("kb", false) + '</g>';
   $("kbArm").setAttribute("transform", "rotate(-60,0,-108)");
 
   function mischen(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -888,9 +931,330 @@ const KABEL = (() => {
   return {reset, tick, taste() { return false; }};
 })();
 
+// ================= HIER ANPASSEN: Katzenrally =================
+const KZ_TEMPO = 270;          // Lauftempo von Nina
+const KZ_SPRUNG = 640;         // Sprungkraft
+const KZ_HERZEN = 3;           // so oft darf ein Hund Nina erwischen
+const KZ_HUND_TEMPO = 235;     // Lauftempo der Hunde
+const KZ_RUFEN = ["Katze? Wo bist du?", "Katzeee!", "Komm raus, Katze!", "Pss pss pss…"];
+const KZ_GEFUNDEN = "Hab dich, Katze! Ab in den Rucksack!";
+const KZ_HUNDE_WACH = "Ups… der ist jetzt wach!";
+const KZ_AUA = ["Aua!", "Weg da, Hund!", "Ich hab nur die Katze!"];
+const KZ_HUND = ["Wuff!", "Wuff wuff!", "Grrr…", "WAU!"];
+const KZ_SCHLAF = "Psst… drüberspringen, nicht aufwecken!";
+// ================= ENDE ANPASSEN =================
+
+const KATZEN = (() => {
+  const VW = 1080, BODEN = 470, G = 1700;
+  const PW = 34, PH = 118, SK = 0.65;
+  // Mauern: Lage und Höhe (die letzte ist das Ende der Hinterhöfe)
+  const HOEHEN = [100, 170, 290, 190, 290, 160, 120, 290, 180, 220, 290, 170];
+  const MAUERN = HOEHEN.map((h, i) => [420 + i * 540, h]).concat([[420 + HOEHEN.length * 540 - 20, 440]]);
+  const WELT = MAUERN[MAUERN.length - 1][0] + 40;
+  let fest, deko, hunde, katze, p, modus, zeit, herzen, t, blasen, endT, lauf = 0, sprung, sprungAlt, redeT, cam, unverwundbar, hatKatze, schlafGesagt;
+  $("kzBlasen").innerHTML = blaseHTML("kzBN") + blaseHTML("kzBK") + blaseHTML("kzBH");
+  // ---- Bilder ----
+  const RUCKSACK = '<g id="kzRucksack"><path d="M-30-112q0-6 6-6h12q6 0 6 6v38q0 4-4 4h-16q-4 0-4-4z" fill="#d9822b"' + S + '/>' +
+    '<path d="M-28-96h20" stroke="#a85f1c" stroke-width="2"/><rect x="-24" y="-92" width="12" height="10" rx="2" fill="#e89a4a" stroke="#22183a" stroke-width="1.5"/>' +
+    '<g id="kzKopfImSack" opacity="0"><path d="M-27-118l2-10 5 6h4l5-6 2 10z" fill="#e8a04a"' + S + '/><ellipse cx="-18" cy="-117" rx="9" ry="7" fill="#e8a04a"' + S + '/>' +
+    '<circle cx="-21" cy="-118" r="1.4" fill="#22183a"/><circle cx="-15" cy="-118" r="1.4" fill="#22183a"/><path d="M-19-114.5q1 1.5 2 0" stroke="#22183a" stroke-width="1" fill="none"/></g></g>';
+  const KATZE = '<g><path d="M14-6q18-4 14-26q-2-6-6-2q2 16-10 20" fill="#e8a04a"' + S + '/>' +
+    '<path d="M-14 0q-4-26 8-34h12q12 8 8 34z" fill="#e8a04a"' + S + '/><path d="M-6-28q6 3 12 0M-8-20q8 3 16 0" stroke="#c97a2a" stroke-width="2" fill="none"/>' +
+    '<path d="M-16-44l2-12 7 7h8l7-7 2 12" fill="#e8a04a"' + S + '/><ellipse cy="-42" rx="13" ry="11" fill="#e8a04a"' + S + '/>' +
+    '<circle cx="-5" cy="-43" r="2" fill="#22183a"/><circle cx="5" cy="-43" r="2" fill="#22183a"/><path d="M-2-38q2 2 4 0M-12-38h-8M12-38h8" stroke="#22183a" stroke-width="1.2" fill="none"/>' +
+    '<path d="M-8 0v-6M6 0v-6" stroke="#22183a" stroke-width="1.5"/></g>';
+  function hundBild() {
+    const fell = zufall(["#8b5a2b", "#5a3825", "#c98d5a", "#3b3357"]);
+    return '<g class="wach"><path d="M-30-30q-14-8-16-20" stroke="' + fell + '" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+      '<g class="hb1"><rect x="-26" y="-22" width="8" height="22" rx="3" fill="' + fell + '"' + S + '/><rect x="14" y="-22" width="8" height="22" rx="3" fill="' + fell + '"' + S + '/></g>' +
+      '<ellipse cy="-30" rx="34" ry="16" fill="' + fell + '"' + S + '/>' +
+      '<g class="hb2"><rect x="-18" y="-22" width="8" height="22" rx="3" fill="' + fell + '"' + S + '/><rect x="22" y="-22" width="8" height="22" rx="3" fill="' + fell + '"' + S + '/></g>' +
+      '<ellipse cx="34" cy="-48" rx="17" ry="14" fill="' + fell + '"' + S + '/><ellipse cx="50" cy="-44" rx="9" ry="7" fill="' + fell + '"' + S + '/><circle cx="57" cy="-46" r="3" fill="#22183a"/>' +
+      '<path d="M26-58q-8 4-6 18" stroke="#22183a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="38" cy="-52" r="2.4" fill="#22183a"/>' +
+      '<path d="M46-38q4 4 10 0" stroke="#22183a" stroke-width="2" fill="#fff"/><rect x="20" y="-38" width="16" height="5" rx="2" fill="#e8385f"/></g>' +
+      '<g class="schlaf"><ellipse cy="-14" rx="38" ry="14" fill="' + fell + '"' + S + '/><ellipse cx="36" cy="-12" rx="16" ry="11" fill="' + fell + '"' + S + '/>' +
+      '<path d="M30-20q-6 2-4 14" stroke="#22183a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M34-14q3 2 6 0" stroke="#22183a" stroke-width="1.8" fill="none"/>' +
+      '<path d="M-36-12q-14 2-14 10" stroke="' + fell + '" stroke-width="6" fill="none" stroke-linecap="round"/></g>';
+  }
+  const tonne = (x, b, h) => '<rect x="' + x + '" y="' + (BODEN - h) + '" width="' + b + '" height="' + h + '" rx="5" fill="#4f7a4a"' + S + '/>' +
+    '<rect x="' + (x - 4) + '" y="' + (BODEN - h - 8) + '" width="' + (b + 8) + '" height="12" rx="4" fill="#3d6b4f"' + S + '/><path d="M' + (x + 10) + ' ' + (BODEN - h + 14) + 'v' + (h - 22) + 'M' + (x + b - 10) + ' ' + (BODEN - h + 14) + 'v' + (h - 22) + '" stroke="#3d6b4f" stroke-width="3"/>';
+  const kiste = (x, b, h) => '<rect x="' + x + '" y="' + (BODEN - h) + '" width="' + b + '" height="' + h + '" fill="#c98d5a"' + S + '/><path d="M' + x + ' ' + (BODEN - h) + 'l' + b + ' ' + h + 'M' + (x + b) + ' ' + (BODEN - h) + 'l' + (-b) + ' ' + h + '" stroke="#a8703f" stroke-width="3"/>';
+  const busch = (x) => '<g><circle cx="' + (x - 28) + '" cy="' + (BODEN - 22) + '" r="26" fill="#4f8a4f" stroke="#2f4f35" stroke-width="3"/><circle cx="' + (x + 26) + '" cy="' + (BODEN - 24) + '" r="28" fill="#4f8a4f" stroke="#2f4f35" stroke-width="3"/><circle cx="' + x + '" cy="' + (BODEN - 42) + '" r="32" fill="#5a9a62" stroke="#2f4f35" stroke-width="3"/><circle cx="' + (x - 8) + '" cy="' + (BODEN - 54) + '" r="10" fill="#6aa866"/></g>';
+  const karton = (x) => '<g><path d="M' + (x - 36) + ' ' + BODEN + 'v-50h72v50z" fill="#d9a35a" stroke="#22183a" stroke-width="2.5"/><path d="M' + (x - 36) + ' ' + (BODEN - 50) + 'l-14-16h48l2 16M' + (x + 36) + ' ' + (BODEN - 50) + 'l12-14h-40" fill="#e6b96f" stroke="#22183a" stroke-width="2.5"/><circle cx="' + (x + 8) + '" cy="' + (BODEN - 26) + '" r="10" fill="#22183a"/></g>';
+  function lieferwagen(x) {
+    return '<g transform="translate(' + x + ',' + (BODEN + 4) + ') scale(1.5)" stroke="#22183a" stroke-width="2.5" stroke-linejoin="round">' +
+      '<path d="M8-8H134V-88Q134-96 126-96H60Q52-96 48-88L45-80Q37-79 32-72L16-48Q6-46 4-38L2-16Q2-8 8-8Z" fill="#e8385f"/><path d="M47-80H134" stroke="#b8293f" stroke-width="2"/>' +
+      '<path d="M36-70H62V-46H20Z" fill="#bfe3f5"/><path d="M66-80V-10M104-80V-10" stroke-width="2"/><path d="M12-46h120" stroke="#ff7a96" stroke-width="2.5"/>' +
+      '<circle cx="30" cy="-8" r="12" fill="#3b3357"/><circle cx="30" cy="-8" r="5" fill="#c9cdd6" stroke-width="1.5"/><circle cx="112" cy="-8" r="12" fill="#3b3357"/><circle cx="112" cy="-8" r="5" fill="#c9cdd6" stroke-width="1.5"/></g>';
+  }
+  function fassade(x1, x2) {
+    const farbe = zufall(["#e6d28a", "#c9cdd6", "#e8b8a0", "#b8d4c0", "#d9c3e0"]);
+    const oben = 40 + Math.random() * 40;
+    let o = '<rect x="' + x1 + '" y="' + oben + '" width="' + (x2 - x1) + '" height="' + (BODEN - oben) + '" fill="' + farbe + '" stroke="#22183a" stroke-width="3"/>';
+    for (let fx = x1 + 40; fx < x2 - 70; fx += 110) for (let fy = oben + 30; fy < BODEN - 150; fy += 110)
+      o += '<rect x="' + fx + '" y="' + fy + '" width="56" height="70" fill="#5b8dd6" stroke="#22183a" stroke-width="2.5"/><path d="M' + (fx + 28) + ' ' + fy + 'v70M' + fx + ' ' + (fy + 35) + 'h56" stroke="#22183a" stroke-width="2"/>';
+    const tx = x1 + 60 + Math.random() * (x2 - x1 - 180);
+    o += '<path d="M' + tx + ' ' + BODEN + 'v-90h54v90" fill="#5a3825" stroke="#22183a" stroke-width="3"/><circle cx="' + (tx + 44) + '" cy="' + (BODEN - 45) + '" r="3" fill="#ffd54a"/>';
+    // Wäscheleine
+    if (Math.random() < 0.7) {
+      const ly = oben + 40 + Math.random() * 60;
+      o += '<path d="M' + (x1 + 20) + ' ' + ly + 'Q' + ((x1 + x2) / 2) + ' ' + (ly + 30) + ' ' + (x2 - 20) + ' ' + ly + '" stroke="#22183a" stroke-width="2" fill="none"/>';
+      for (let k = 0; k < 4; k++) { const wx = x1 + 70 + k * (x2 - x1 - 140) / 4, wy = ly + 18; o += '<rect x="' + wx + '" y="' + wy + '" width="' + (26 + k * 3) + '" height="' + (30 + (k % 2) * 12) + '" fill="' + zufall(["#e8385f", "#fdfdf8", "#3aa6a0", "#ffb300", "#7cc4ff"]) + '" stroke="#22183a" stroke-width="2"/>'; }
+    }
+    return o;
+  }
+  function reset() {
+    fest = [{x1: -1000, x2: WELT + 1000, top: BODEN}];
+    let hinten = '<rect x="0" y="' + BODEN + '" width="' + WELT + '" height="80" fill="#b0a99a"/><path d="M0 ' + BODEN + 'H' + WELT + '" stroke="#22183a" stroke-width="3"/>';
+    for (let x = 0; x < WELT; x += 46) hinten += '<path d="M' + x + ' ' + (BODEN + 18) + 'h30M' + (x + 20) + ' ' + (BODEN + 42) + 'h30" stroke="#958e7f" stroke-width="3"/>';
+    // Danas Haus am Anfang: hier geht es los und hierher kommt die Katze zurück
+    hinten += '<rect x="20" y="70" width="380" height="' + (BODEN - 70) + '" fill="#f2c9a5" stroke="#22183a" stroke-width="3"/>' +
+      '<path d="M4 76L210 8L416 76Z" fill="#b5523b" stroke="#22183a" stroke-width="3" stroke-linejoin="round"/>' +
+      '<rect x="60" y="120" width="70" height="80" fill="#5b8dd6" stroke="#22183a" stroke-width="2.5"/><path d="M95 120v80M60 160h70" stroke="#22183a" stroke-width="2"/>' +
+      '<rect x="290" y="120" width="70" height="80" fill="#5b8dd6" stroke="#22183a" stroke-width="2.5"/><path d="M325 120v80M290 160h70" stroke="#22183a" stroke-width="2"/>' +
+      '<rect x="60" y="250" width="70" height="80" fill="#5b8dd6" stroke="#22183a" stroke-width="2.5"/><path d="M95 250v80M60 290h70" stroke="#22183a" stroke-width="2"/>' +
+      '<path d="M54 250h82M284 120h82M54 120h82" stroke="#e8385f" stroke-width="5"/>' +
+      '<path d="M170 ' + BODEN + 'v-130a40 40 0 0 1 80 0v130" fill="#3aa6a0" stroke="#22183a" stroke-width="3"/><circle cx="236" cy="' + (BODEN - 60) + '" r="4" fill="#ffd54a" stroke="#22183a" stroke-width="1.5"/>' +
+      '<rect x="190" y="' + (BODEN - 22) + '" width="42" height="18" rx="3" fill="#ffd54a" stroke="#22183a" stroke-width="2"/>' +
+      '<rect x="150" y="214" width="120" height="36" rx="8" fill="#fffdf5" stroke="#22183a" stroke-width="2.5"/><text x="210" y="240" text-anchor="middle" font-family="Caveat,cursive" font-size="28" fill="#22183a">Danas Haus</text>';
+    $("kzDaheim").innerHTML = "";
+    let vorne = "";
+    deko = [];
+    const hoefe = [];
+    MAUERN.forEach((m, i) => {
+      const [mx, mh] = m, x1 = mx, x2 = mx + 34;
+      if (i > 0) hinten += fassade(MAUERN[i - 1][0] + 44, mx - 10);
+      hoefe.push(i > 0 ? [MAUERN[i - 1][0] + 34, mx] : null);
+      fest.push({x1, x2, top: BODEN - mh, mauer: true});
+      // Steine der Mauer
+      let w = '<rect x="' + x1 + '" y="' + (BODEN - mh) + '" width="34" height="' + mh + '" fill="#b9a88c" stroke="#22183a" stroke-width="3"/>';
+      for (let y = BODEN - mh + 14; y < BODEN; y += 20) w += '<path d="M' + x1 + ' ' + y + 'h34M' + (x1 + 17) + ' ' + (y - 20 + 6) + 'v14" stroke="#958569" stroke-width="2"/>';
+      w += '<rect x="' + (x1 - 4) + '" y="' + (BODEN - mh - 8) + '" width="42" height="10" rx="3" fill="#958569" stroke="#22183a" stroke-width="2.5"/>';
+      vorne += w;
+      // hohe Mauern: Mülltonnen als Stufe auf beiden Seiten
+      if (mh > 250 && i < MAUERN.length - 1) {
+        fest.push({x1: x1 - 76, x2: x1 - 16, top: BODEN - 80}); hinten += tonne(x1 - 76, 60, 80);
+        fest.push({x1: x2 + 16, x2: x2 + 76, top: BODEN - 80}); hinten += tonne(x2 + 16, 60, 80);
+      }
+    });
+    // in den Höfen: Kisten und Schuppen, Verstecke, Hunde
+    hunde = []; $("kzHunde").innerHTML = "";
+    const versteckHof = MAUERN.length - 5 + Math.floor(Math.random() * 4);   // in einem der hinteren Höfe
+    hoefe.forEach((hf, i) => {
+      if (!hf) return;
+      const [a, b] = hf, mitte = (a + b) / 2;
+      const art = i === versteckHof ? zufall(["busch", "karton", "schuppen"]) : null;
+      // ein Schuppen oder Kisten zum Draufspringen
+      if (i % 2 === 0 || art === "schuppen") {
+        const sx = mitte - 70;
+        fest.push({x1: sx, x2: sx + 140, top: BODEN - 120});
+        hinten += '<rect x="' + sx + '" y="' + (BODEN - 120) + '" width="140" height="120" fill="#8b5a2b" stroke="#22183a" stroke-width="3"/><path d="M' + (sx - 8) + ' ' + (BODEN - 120) + 'h156" stroke="#5a3825" stroke-width="10"/>' +
+          '<path d="M' + (sx + 20) + ' ' + BODEN + 'v-80h40v80" fill="#a8703f" stroke="#22183a" stroke-width="2.5"/><path d="M' + (sx + 30) + ' ' + (BODEN - 120) + 'v120M' + (sx + 70) + ' ' + (BODEN - 120) + 'v120M' + (sx + 110) + ' ' + (BODEN - 120) + 'v120" stroke="#6b4422" stroke-width="2"/>';
+        if (art === "schuppen") katze = {x: sx + 100, y: BODEN - 120, art, versteckt: false};
+      } else {
+        const kx = mitte - 30 + (Math.random() - 0.5) * 120;
+        fest.push({x1: kx, x2: kx + 60, top: BODEN - 56}); hinten += kiste(kx, 60, 56);
+      }
+      if (art === "busch") { const bx = a + 70 + Math.random() * 60; vorne += busch(bx); katze = {x: bx + 10, y: BODEN, art, versteckt: true}; }
+      if (art === "karton") { const kx = b - 110 - Math.random() * 40; vorne += karton(kx); katze = {x: kx + 8, y: BODEN - 4, art, versteckt: true}; }
+      if (!art && Math.random() < 0.6) vorne += busch(a + 80 + Math.random() * (b - a - 160));
+      // ab dem zweiten Hof schläft in jedem zweiten Hof ein Hund
+      if (i >= 2 && i % 2 === 0) {
+        const el = document.createElementNS(NS, "g"); el.innerHTML = hundBild(); $("kzHunde").appendChild(el);
+        const hx = i % 2 ? b - 90 : a + 90;
+        hunde.push({el, x: hx, min: a + 40, max: b - 40, dir: -1, wach: false, lauf: 0, bellT: Math.random() * 2, hop: 0});
+      }
+    });
+    $("kzHinten").innerHTML = hinten; $("kzFest").innerHTML = ""; $("kzVorne").innerHTML = vorne;
+    $("kzKatzeG").innerHTML = KATZE;
+    $("kzNina").innerHTML = '<g id="kzNinaInnen">' + RUCKSACK + figurNina("kz", false) + '</g>';
+    $("kzKopfImSack").setAttribute("opacity", 0);
+    p = {x: 260, y: BODEN, vx: 0, vy: 0, boden: true, klettern: null, dir: 1};
+    modus = "start"; zeit = 0; herzen = KZ_HERZEN; t = 0; endT = 0; lauf = 0; sprung = sprungAlt = false; richtungsKnoepfe(); redeT = 4; unverwundbar = 0; hatKatze = false; schlafGesagt = false;
+    blasen = {n: {text: "", rest: 0}, k: {text: "", rest: 0}, h: {text: "", rest: 0, x: 0}};
+    $("kzFx").innerHTML = "";
+    hunde.forEach(h => { h.el.querySelector(".wach").setAttribute("opacity", 0); h.el.querySelector(".schlaf").setAttribute("opacity", 1); });
+    anzeige(); zeichne(0);
+    $("kzStart").hidden = false; $("kzEnde").hidden = true;
+  }
+  function start() { reset(); $("kzStart").hidden = true; modus = "spiel"; blasen.n = {text: "Katze? Wo steckst du?", rest: 2.2}; }
+  function anzeige() {
+    $("kzZeit").textContent = Math.floor(zeit) + " s";
+    $("kzHerz").innerHTML = Array.from({length: KZ_HERZEN}, (_, i) => '<span class="zettelchen' + (i < herzen ? "" : " leer") + '">♥</span>').join("");
+    $("kzKatze").textContent = hatKatze ? "im Rucksack!" : "gesucht";
+  }
+  function tick(dt) {
+    t += dt;
+    if (modus === "spiel") {
+      zeit += dt; unverwundbar = Math.max(0, unverwundbar - dt);
+      bewege(dt);
+      // Katze finden
+      if (!hatKatze) {
+        const d = Math.hypot(p.x - katze.x, p.y - katze.y);
+        if (d < 280) { katze.miauT = (katze.miauT || 0) - dt; if (katze.miauT <= 0) { katze.miauT = 2.4; blasen.k = {text: "Miau!", rest: 1.1}; } }
+        if (Math.abs(p.x - katze.x) < 42 && Math.abs(p.y - katze.y) < 50) {
+          hatKatze = true; $("kzKopfImSack").setAttribute("opacity", 1); $("kzKatzeG").innerHTML = "";
+          blasen.n = {text: KZ_GEFUNDEN, rest: 2.2}; blasen.k = {text: "Miau!?", rest: 1};
+          effekt("kzFx", katze.x - cam, katze.y - 70, "♥", "#e8385f");
+          anzeige();
+        }
+      } else if (p.x < 290) {
+        modus = "da"; endT = 0; blasen.n = {text: "Daheim! Rein mit dir, Katze!", rest: 999};
+        // die Katze springt aus dem Rucksack und sitzt vor Danas Tür
+        $("kzKopfImSack").setAttribute("opacity", 0);
+        $("kzDaheim").innerHTML = '<g transform="translate(210,' + BODEN + ') scale(-1,1)">' + KATZE + '</g>';
+        blasen.k = {text: "Miau!", rest: 2};
+      }
+      // an schlafenden Hunden vorbeischleichen (drüberspringen!)
+      if (!schlafGesagt && hunde.some(h => !h.wach && Math.abs(h.x - p.x) < 160)) { schlafGesagt = true; blasen.n = {text: KZ_SCHLAF, rest: 2}; }
+      // Hunde: ein schlafender Hund wacht nur auf, wenn Nina ihn berührt, und bleibt dann wach
+      for (const h of hunde) {
+        if (!h.wach) {
+          if (Math.abs(h.x + h.dir * 6 - p.x) < 46 && p.y > BODEN - 32) {
+            h.wach = true; h.bellT = 0.3; h.aufwachen = 0.8; unverwundbar = Math.max(unverwundbar, 1.4);
+            h.el.querySelector(".wach").setAttribute("opacity", 1); h.el.querySelector(".schlaf").setAttribute("opacity", 0);
+            blasen.n = {text: KZ_HUNDE_WACH, rest: 2};
+            effekt("kzFx", h.x - cam, BODEN - 90, "WAU!", "#5a3825");
+          }
+          continue;
+        }
+        // frisch aufgewacht: erst kurz bellen, dann losrennen
+        if (h.aufwachen > 0) { h.aufwachen -= dt; h.bellT -= dt; if (h.bellT <= 0) { h.bellT = 0.6; blasen.h = {text: zufall(KZ_HUND), rest: 0.6, x: h.x, y: BODEN - 70}; } continue; }
+        const imHof = p.x > h.min - 40 && p.x < h.max + 40;
+        let ziel = imHof ? p.x : h.x;
+        ziel = Math.max(h.min, Math.min(h.max, ziel));
+        const dx = ziel - h.x;
+        if (Math.abs(dx) > 4) { h.dir = Math.sign(dx); h.x += h.dir * Math.min(Math.abs(dx), KZ_HUND_TEMPO * dt); h.lauf += dt * 18; }
+        h.bellT -= dt;
+        if (imHof && h.bellT <= 0) { h.bellT = 1 + Math.random(); blasen.h = {text: zufall(KZ_HUND), rest: 0.9, x: h.x, y: BODEN - 70}; }
+        // erwischt?
+        if (unverwundbar <= 0 && Math.abs(h.x + h.dir * 10 - p.x) < 44 && p.y > BODEN - 58) {
+          herzen--; unverwundbar = 1.6; p.vy = -520; p.vx = 0; p.stoss = -h.dir * 0 + (p.x > h.x ? 1 : -1) * 330; p.boden = false;
+          blasen.n = {text: zufall(KZ_AUA), rest: 1.4};
+          effekt("kzFx", p.x - cam, p.y - 120, "Wuff!", "#5a3825");
+          anzeige();
+          if (herzen <= 0) { modus = "verloren"; endT = 0; blasen.n = {text: "Katze, nein!", rest: 999}; blasen.k = {text: "Miau!", rest: 2}; $("kzKopfImSack").setAttribute("opacity", 0); }
+        }
+      }
+      redeT -= dt;
+      if (redeT <= 0 && !hatKatze) { redeT = 6 + Math.random() * 4; if (blasen.n.rest <= 0) blasen.n = {text: zufall(KZ_RUFEN), rest: 1.8}; }
+      anzeige();
+    } else if (modus === "da" || modus === "verloren") {
+      endT += dt; p.vx = 0;
+      if (endT > 2.4) beenden(modus === "da");
+    }
+    zeichne(dt);
+  }
+  function bewege(dt) {
+    if (p.klettern) {
+      const k = p.klettern; k.t += dt / 0.38;
+      const f = Math.min(1, k.t);
+      p.x = k.x0 + (k.x1 - k.x0) * Math.max(0, (f - 0.55) / 0.45);
+      p.y = k.y0 + (k.y1 - k.y0) * Math.min(1, f / 0.6);
+      if (f >= 1) { p.klettern = null; p.vy = 0; p.boden = true; }
+      return;
+    }
+    const wunsch = lauf;
+    p.vx = wunsch * KZ_TEMPO + (p.stoss || 0);
+    if (p.stoss) { p.stoss *= Math.pow(0.02, dt); if (Math.abs(p.stoss) < 10) p.stoss = 0; }
+    if (wunsch) p.dir = wunsch;
+    if (sprung && !sprungAlt && p.boden) { p.vy = -KZ_SPRUNG; p.boden = false; }
+    sprungAlt = sprung;
+    p.vy += G * dt;
+    // waagrecht
+    p.x += p.vx * dt;
+    for (const s of fest) {
+      if (p.y > s.top + 1 && p.x + PW / 2 > s.x1 && p.x - PW / 2 < s.x2) {
+        const vonLinks = p.x < (s.x1 + s.x2) / 2;
+        p.x = vonLinks ? s.x1 - PW / 2 : s.x2 + PW / 2;
+        // hochziehen, wenn die Kante in Reichweite ist
+        const kopf = p.y - PH;
+        if (!p.boden || s.top >= kopf - 2) {
+          if (s.top >= kopf - 18 && wunsch === (vonLinks ? 1 : -1) && !p.boden) {
+            p.klettern = {t: 0, x0: p.x, y0: p.y, x1: vonLinks ? s.x1 + PW / 2 + 4 : s.x2 - PW / 2 - 4, y1: s.top};
+            if (s.mauer && Math.random() < 0.3) blasen.n = {text: zufall(["Hau ruck!", "Hopp!", "Rüber da!"]), rest: 1};
+            return;
+          }
+        }
+      }
+    }
+    p.x = Math.max(60, Math.min(WELT - 60, p.x));
+    // senkrecht
+    const alt = p.y;
+    p.y += p.vy * dt; p.boden = false;
+    for (const s of fest) {
+      if (p.x + PW / 2 > s.x1 + 2 && p.x - PW / 2 < s.x2 - 2 && alt <= s.top + 0.5 && p.y >= s.top && p.vy >= 0) { p.y = s.top; p.vy = 0; p.boden = true; }
+    }
+  }
+  function beenden(ok) {
+    modus = "ende";
+    if (ok) {
+      markiere("katzen");
+      $("kzEndtitel").textContent = "Die Katze ist in Sicherheit!";
+      $("kzEndtext").textContent = "Nach " + Math.round(zeit) + " Sekunden ist die Katze wieder sicher in Danas Haus" + (herzen === KZ_HERZEN ? ", und kein Hund hat Nina erwischt" : ", trotz " + (KZ_HERZEN - herzen) + "-mal Hundegebell am Hosenbein") + ". Super, Nina!";
+    } else {
+      $("kzEndtitel").textContent = "Die Hunde waren schneller!";
+      $("kzEndtext").textContent = "Vor lauter Gebell ist die Katze aus dem Rucksack gesprungen und wieder verschwunden. Nochmal?";
+    }
+    $("kzEnde").hidden = false; $("kzNochmal").focus();
+  }
+  function zeichne(dt) {
+    cam = Math.max(0, Math.min(WELT - VW, p.x - VW * 0.4));
+    $("kzWelt").setAttribute("transform", "translate(" + (-cam).toFixed(1) + ",0)");
+    // Nina
+    const laeuft = p.boden && Math.abs(p.vx) > 10 && !p.klettern;
+    const bob = laeuft ? Math.abs(Math.sin(t * 14)) * 4 : 0;
+    $("kzNina").setAttribute("transform", "translate(" + p.x.toFixed(1) + "," + (p.y - bob).toFixed(1) + ") scale(" + (p.dir * SK) + "," + SK + ")");
+    $("kzNina").setAttribute("opacity", unverwundbar > 0 && Math.floor(unverwundbar * 10) % 2 ? 0.45 : 1);
+    const schwung = p.klettern ? -150 : laeuft ? Math.sin(t * 14) * 30 : p.boden ? 0 : -40;
+    $("kzArm").setAttribute("transform", "rotate(" + schwung.toFixed(1) + ",0,-108)");
+    $("kzArmH").setAttribute("transform", "rotate(" + (p.klettern ? -150 : -schwung).toFixed(1) + ",-8,-108)");
+    // Katze
+    if (!hatKatze && katze) {
+      const kopf = katze.versteckt && Math.abs(p.x - katze.x) > 70;
+      $("kzKatzeG").setAttribute("transform", "translate(" + katze.x + "," + katze.y + ") scale(" + (p.x < katze.x ? -1 : 1) + ",1)");
+    }
+    // Hunde
+    for (const h of hunde) {
+      const hop = h.wach ? Math.abs(Math.sin(h.lauf)) * 3 : 0;
+      h.el.setAttribute("transform", "translate(" + h.x.toFixed(1) + "," + (BODEN - hop).toFixed(1) + ") scale(" + h.dir + ",1)");
+      if (h.wach) { const b = Math.sin(h.lauf) * 4; h.el.querySelector(".hb1").setAttribute("transform", "translate(" + b.toFixed(1) + ",0)"); h.el.querySelector(".hb2").setAttribute("transform", "translate(" + (-b).toFixed(1) + ",0)"); }
+      else if (Math.floor(t * 0.7 + h.max) % 3 === 0 && Math.floor((t - dt) * 0.7 + h.max) % 3 !== 0 && Math.abs(h.x - cam - VW / 2) < VW / 2) effekt("kzFx", h.x - cam + 30, BODEN - 40, "z", "#5a5f7a");
+    }
+    zeichneBlase("kzBN", blasen.n, p.x - cam, p.y - PH - 20, dt);
+    if (katze && !hatKatze) zeichneBlase("kzBK", blasen.k, katze.x - cam, katze.y - 60, dt); else if (modus === "da" || modus === "ende") zeichneBlase("kzBK", blasen.k, 210 - cam, BODEN - 60, dt); else zeichneBlase("kzBK", blasen.k, p.x - cam + 120, p.y - PH + 30, dt);
+    zeichneBlase("kzBH", blasen.h, blasen.h.x - cam, blasen.h.y || 0, dt);
+  }
+  // Steuerung
+  // Einmal Pfeil drücken: Nina rennt von selbst in diese Richtung weiter, bis man umdreht oder anhält
+  const L = ["ArrowLeft", "a", "A"], R = ["ArrowRight", "d", "D"], J = ["ArrowUp", "w", "W", " "], STOP = ["ArrowDown", "s", "S"];
+  function richtungsKnoepfe() { $("kzLinks").classList.toggle("an", lauf === -1); $("kzRechts").classList.toggle("an", lauf === 1); }
+  function taste(e, an) {
+    if (L.includes(e.key)) { if (an) lauf = -1; }
+    else if (R.includes(e.key)) { if (an) lauf = 1; }
+    else if (STOP.includes(e.key)) { if (an) lauf = 0; }
+    else if (J.includes(e.key)) sprung = an;
+    else return false;
+    richtungsKnoepfe();
+    return modus === "spiel";
+  }
+  const knopf = (id, setze) => {
+    const b = $(id);
+    b.addEventListener("pointerdown", e => { e.preventDefault(); setze(true); b.classList.add("an"); });
+    const los = () => { setze(false); b.classList.remove("an"); };
+    b.addEventListener("pointerup", los); b.addEventListener("pointercancel", los); b.addEventListener("pointerleave", los);
+  };
+  knopf("kzSprung", v => sprung = v);
+  // Richtungsknöpfe: antippen = losrennen, nochmal antippen = stehen bleiben
+  [["kzLinks", -1], ["kzRechts", 1]].forEach(([id, r]) => $(id).addEventListener("pointerdown", e => { e.preventDefault(); lauf = lauf === r ? 0 : r; richtungsKnoepfe(); }));
+  $("kzLos").addEventListener("click", start);
+  $("kzNochmal").addEventListener("click", start);
+  return {reset, tick, taste};
+})();
+
 // =============== Seiten und Hauptschleife ===============
-const TITEL = {verkehr: ["Überleben im Straßenverkehr", 1], kabel: ["Kabelsalat", 2]};
-const SPIELE = {verkehr: VERKEHR, kabel: KABEL};
+const TITEL = {verkehr: ["Überleben im Straßenverkehr", 1], kabel: ["Kabelsalat", 2], katzen: ["Katzenrally", 3]};
+const SPIELE = {verkehr: VERKEHR, kabel: KABEL, katzen: KATZEN};
 const SPEICHER = "super-nina-bros-v1";
 let geschafft = {};
 try { geschafft = JSON.parse(localStorage.getItem(SPEICHER)) || {}; } catch (e) {}
