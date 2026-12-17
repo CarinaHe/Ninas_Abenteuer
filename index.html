@@ -84,11 +84,12 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
 @media (min-width:900px) and (pointer:fine){[data-v=himmel] .szene,[data-v=himmel] .anzeige{max-width:min(1200px,calc((100vh - 220px) * 1.87))}}
 @media (max-width:600px){.szene{border-radius:12px}.zettel p{font-size:15px}}
 @media (min-width:900px) and (pointer:fine){.hilfe{display:none}.szene,.anzeige{max-width:min(1200px,calc((100vh - 200px) * 2))}[data-v=verkehr] .szene,[data-v=verkehr] .anzeige,.pedale{max-width:min(1200px,calc((100vh - 300px) * 2))}.pedale button{min-height:60px}}
-@media (min-width:900px) and (pointer:fine){[data-v=kabel] .szene,[data-v=kabel] .anzeige,[data-v=kabel] .hinweis{max-width:min(1200px,calc((100vh - 250px) * 1.46))}}
+@media (min-width:900px) and (pointer:fine){[data-v=kabel] .szene,[data-v=kabel] .anzeige,[data-v=kabel] .hinweis{max-width:min(1400px,calc((100vh - 175px) * 1.46))}[data-v=kabel] .hinweis{margin-top:6px}}
+:root:fullscreen .kopf{padding-top:8px;padding-bottom:6px}:root:fullscreen .kopf h1{font-size:34px}
 </style>
 <header class="band kopf" id="kopf" hidden>
   <div><h1 id="kopfTitel"></h1><p id="kopfUnter"></p></div>
-  <div><button class="zurueck" id="zurueck">Zu den Abenteuern</button></div>
+  <div><button class="zurueck" id="zurueck">Zu den Abenteuern</button> <button class="zurueck" id="vollbild" hidden>Vollbild</button></div>
 </header>
 <main class="band" style="padding-top:0">
 
@@ -889,8 +890,8 @@ const KABEL = (() => {
         '<rect x="' + (x - 22) + '" y="' + (SICH_Y + 2) + '" width="44" height="70" rx="5" fill="#fdfdf8"' + S + '/>' +
         '<rect x="' + (x - 6) + '" y="' + (SICH_Y + 22) + '" width="12" height="24" rx="3" fill="#5a5f7a"/><rect id="kbHebel' + i + '" x="' + (x - 6) + '" y="' + (SICH_Y + 34) + '" width="12" height="12" rx="3" fill="#22183a"/>' +
         '<circle cx="' + x + '" cy="' + SICH_Y + '" r="8" fill="#c9cdd6"' + S + '/>' +
-        '<text x="' + x + '" y="' + (SICH_Y + 92) + '" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#22183a">' + k.name[0] + '</text>' +
-        '<text x="' + x + '" y="' + (SICH_Y + 108) + '" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="12.5" fill="#5a5f7a">' + k.name[1] + '</text></g>';
+        '<text x="' + x + '" y="' + (SICH_Y + 92) + '" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="14.5" fill="#22183a">' + k.name[0] + '</text>' +
+        '<text x="' + x + '" y="' + (SICH_Y + 108) + '" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="14" fill="#5a5f7a">' + k.name[1] + '</text></g>';
     });
     $("kbKlemmen").innerHTML = kl;
     $("kbKlemmen").querySelectorAll("[data-ende]").forEach(g => g.addEventListener("pointerdown", e => { e.preventDefault(); tippeEnde(+g.dataset.ende); }));
@@ -1515,13 +1516,24 @@ function zeige(name) {
   scrollTo({top: 0});
 }
 $("zuAbenteuern").addEventListener("click", () => zeige("menu"));
+// Vollbild am Computer: beim Öffnen eines Spiels automatisch, danach per Knopf ein- und ausschaltbar
+const amPC = () => matchMedia("(pointer:fine)").matches && innerWidth >= 900;
+function vollbild(an) {
+  try {
+    if (an && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+    if (!an && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  } catch (e) {}
+}
+if (document.fullscreenEnabled && amPC()) $("vollbild").hidden = false;
+$("vollbild").addEventListener("click", () => vollbild(!document.fullscreenElement));
+document.addEventListener("fullscreenchange", () => { $("vollbild").textContent = document.fullscreenElement ? "Vollbild aus" : "Vollbild"; });
 $("zumTitel").addEventListener("click", () => zeige("titel"));
 $("zurueck").addEventListener("click", () => zeige("menu"));
 document.querySelectorAll("[data-ueber]").forEach(b => b.addEventListener("click", () => zeige("menu")));
 document.querySelectorAll(".kap[data-ziel]").forEach(b => {
   if (!SPIELE[b.dataset.ziel]) return;
   b.disabled = false;
-  b.addEventListener("click", () => zeige(b.dataset.ziel));
+  b.addEventListener("click", () => { if (amPC()) vollbild(true); zeige(b.dataset.ziel); });
 });
 addEventListener("keydown", e => { if (SPIELE[aktiv] && SPIELE[aktiv].taste(e, true)) e.preventDefault(); });
 addEventListener("keyup", e => { if (SPIELE[aktiv] && SPIELE[aktiv].taste(e, false)) e.preventDefault(); });
