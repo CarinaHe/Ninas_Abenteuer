@@ -83,7 +83,7 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
 #hrSvg .teil{cursor:grab}#hrSvg .teil.wahl rect.rand{stroke:#e8385f;stroke-width:6}
 @media (min-width:900px) and (pointer:fine){[data-v=himmel] .szene,[data-v=himmel] .anzeige{max-width:min(1200px,calc((100vh - 220px) * 1.87))}}
 @media (max-width:600px){.szene{border-radius:12px}.zettel p{font-size:15px}}
-@media (min-width:900px) and (pointer:fine){.pedale,.hilfe{display:none}.szene,.anzeige{max-width:min(1200px,calc((100vh - 200px) * 2))}}
+@media (min-width:900px) and (pointer:fine){.hilfe{display:none}.szene,.anzeige{max-width:min(1200px,calc((100vh - 200px) * 2))}[data-v=verkehr] .szene,[data-v=verkehr] .anzeige,.pedale{max-width:min(1200px,calc((100vh - 300px) * 2))}.pedale button{min-height:60px}}
 @media (min-width:900px) and (pointer:fine){[data-v=kabel] .szene,[data-v=kabel] .anzeige,[data-v=kabel] .hinweis{max-width:min(1200px,calc((100vh - 250px) * 1.46))}}
 </style>
 <header class="band kopf" id="kopf" hidden>
@@ -284,7 +284,7 @@ button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
         <h2>Überleben im Straßenverkehr</h2>
         <p>Nina muss mit dem Lieferwagen quer durch die Stadt zur Kundschaft. Bei Rot stehen bleiben, bei Grün fahren, und vor allem: es sollen so viel wie möglich Fußgänger am Zebrastreifen überleben!</p>
         <button class="knopf" id="vLos">Los geht's</button>
-        <p class="klein" style="margin:10px 0 0">Gas: Pfeil rechts oder hoch (D, W). Bremsen: Pfeil links oder runter (A, S) oder Leertaste. Am Handy: die zwei Knöpfe unter dem Bild.</p>
+        <p class="klein" style="margin:10px 0 0">Gefahren wird mit den zwei Knöpfen unter dem Bild: Gas und Bremse gedrückt halten.</p>
       </div>
     </div>
     <div class="deckblatt" id="vEnde" hidden>
@@ -759,12 +759,8 @@ const VERKEHR = (() => {
   }
   // Steuerung
   const GAS = ["ArrowRight", "ArrowUp", "d", "D", "w", "W"], BREMS = ["ArrowLeft", "ArrowDown", "a", "A", "s", "S", " "];
-  function taste(e, an) {
-    if (GAS.includes(e.key)) gas = an;
-    else if (BREMS.includes(e.key)) bremse = an;
-    else return false;
-    return modus === "spiel";
-  }
+  // Gesteuert wird nur mit den Knöpfen Gas und Bremse (mit den Pfeiltasten wäre es zu leicht)
+  function taste(e, an) { return false; }
   const pedal = (id, setze) => {
     const b = $(id);
     b.addEventListener("pointerdown", e => { e.preventDefault(); setze(true); b.classList.add("an"); });
