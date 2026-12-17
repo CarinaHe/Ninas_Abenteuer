@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Nina Bros.</title>
+<meta name="claude:search" content="Super Nina Bros.: Startseite einer kleinen Browserspiel-Sammlung. Die gezeichnete Figur Nina mit schwarzen, wuscheligen, hochgesteckten Locken steht mit Schraubenschlüssel und rotem Werkzeugkoffer auf einer Sommerwiese, dahinter ein Haus mit Photovoltaik auf dem Dach und ein roter Lieferwagen. Verspielter, handgezeichneter Stil auf gelbem Grund. Spiele: Kabel im Rohbau richtig im Schaltkasten anklemmen; mit dem Lieferwagen von oben durch die Stadt fahren, an Ampeln halten und Fußgänger am Zebrastreifen nicht übersehen.">
+<style>:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd54a,#1f1735);--ink:light-dark(#22183a,#fff1c2);--karte:light-dark(#fffdf5,#2e2450);--akzent:light-dark(#e8385f,#ff7a96);--leise:light-dark(#5a4a2a,#c9bfa0)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,40px) max(4vw,12px)}
+button{font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
+.knopf{background:#22183a;color:#ffd54a;border:0;border-radius:999px;padding:10px 26px;font-weight:800}
+.knopf.gross{font-size:21px;padding:14px 38px}
+.knopf.zart{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+[data-v]{display:none}[data-v].an{display:block}
+.start{max-width:760px;margin:0 auto;text-align:center;padding-top:clamp(10px,4vw,40px)}
+.start svg.titelbild{width:min(520px,94vw);height:auto;display:block;margin:0 auto 14px}
+.start h1{font-family:Caveat,cursive;font-size:clamp(64px,14vw,112px);line-height:.95;margin:0;letter-spacing:.5px}
+.start h1 span{color:var(--akzent)}
+.start .untertitel{font-family:Caveat,cursive;font-size:clamp(26px,5vw,38px);margin:6px auto 20px;line-height:1.1}
+.liste h2{font-family:Caveat,cursive;font-size:clamp(46px,8vw,72px);line-height:1;margin:10px 0 0}
+.kapitel{display:grid;gap:14px;max-width:620px;margin:18px auto 0;text-align:left}
+.kap{background:var(--karte);color:var(--ink);border:2px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:16px 18px;display:grid;gap:4px;text-align:left}
+.kap .nr{font-family:Caveat,cursive;font-size:22px;color:var(--akzent);line-height:1}
+.kap b{font-family:Caveat,cursive;font-size:30px;line-height:1.05}
+.kap span.txt{font-size:15px;color:var(--leise)}
+.kap:disabled{cursor:default;opacity:.75}
+/* Nina-Animationen */
+.auge{animation:blinzeln 4.2s infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes blinzeln{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.wolke{animation:ziehen 30s linear infinite}
+@keyframes ziehen{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.kopf{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;padding-bottom:12px}
+.kopf[hidden]{display:none}.kopf h1{font-family:Caveat,cursive;font-size:clamp(36px,6vw,52px);line-height:1;margin:0}
+.kopf p{margin:2px 0 0;color:var(--leise)}
+.zurueck{background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:6px 18px;font-weight:700}
+.anzeige{max-width:1200px;margin:0 auto 10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.anzeige div{background:var(--karte);border:2px solid var(--ink);border-radius:12px;padding:4px 12px;font-weight:700;white-space:nowrap}
+.anzeige b{font-variant-numeric:tabular-nums}
+.zettelchen{color:#e8385f}.zettelchen.leer{color:var(--leise);opacity:.35}
+.wegbalken{display:inline-block;width:110px;height:14px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;vertical-align:middle;background:light-dark(#fff,#2a2148)}
+.wegbalken i{display:block;height:100%;width:0;background:#3aa6a0}
+.szene{position:relative;max-width:1200px;margin:0 auto;border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:#22183a;touch-action:none}
+.szene svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.deckblatt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(34,24,58,.55)}
+.deckblatt[hidden]{display:none}
+.zettel{background:#fffdf5;color:#22183a;border:2px solid #22183a;border-radius:18px;box-shadow:6px 6px 0 #22183a;padding:clamp(14px,3vw,28px);max-width:480px;text-align:center;transform:rotate(-.8deg)}
+.zettel h2{font-family:Caveat,cursive;font-size:clamp(30px,5vw,42px);line-height:1.05;margin:0 0 6px}
+.zettel p{margin:0 0 12px}.zettel .knopf{margin:4px}
+.zettel .klein{font-size:14px;color:#5a4a2a}
+.puh{animation:puh 1.6s ease-out forwards;transform-box:fill-box}
+@keyframes puh{from{opacity:0;transform:translateY(10px)}25%{opacity:1}to{opacity:0;transform:translateY(-40px)}}
+.pedale{max-width:1200px;margin:12px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pedale button{border:2px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink);font-size:22px;font-weight:800;min-height:72px;touch-action:none;user-select:none;-webkit-user-select:none}
+.pedale #vBremse{background:var(--karte);color:var(--ink)}
+.pedale #vGas{background:#3aa6a0;color:#fff}
+.pedale button.an{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink);filter:brightness(.9)}
+.hilfe{max-width:1200px;margin:10px auto 0;color:var(--leise);font-size:15px;text-align:center}
+.hinweis{max-width:1200px;margin:12px auto 0;text-align:center;font-weight:800;min-height:1.6em}
+.hinweis.falsch{color:#c22d3c}.hinweis.gut{color:#2f7a4a}
+#kbSvg [data-ende],#kbSvg [data-sich]{cursor:pointer}
+.kbWahl{animation:kbPuls .8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes kbPuls{50%{transform:scale(1.25)}}
+@media (max-width:600px){.szene{border-radius:12px}.zettel p{font-size:15px}}
+@media (min-width:900px) and (pointer:fine){.pedale,.hilfe{display:none}.szene,.anzeige{max-width:min(1200px,calc((100vh - 200px) * 2))}}
+@media (min-width:900px) and (pointer:fine){[data-v=kabel] .szene,[data-v=kabel] .anzeige,[data-v=kabel] .hinweis{max-width:min(1200px,calc((100vh - 250px) * 1.46))}}
+</style>
+<header class="band kopf" id="kopf" hidden>
+  <div><h1 id="kopfTitel"></h1><p id="kopfUnter"></p></div>
+  <div><button class="zurueck" id="zurueck">Zu den Abenteuern</button></div>
+</header>
+<main class="band" style="padding-top:0">
+
+<section data-v="titel" class="an">
+  <div class="start">
+    <svg class="titelbild" viewBox="0 0 520 330" role="img" aria-label="Nina mit schwarzen, wuscheligen, hochgesteckten Locken steht auf einer Wiese und schaut nach vorne, links einen Schraubenschlüssel und rechts einen roten Werkzeugkoffer in der Hand, im Hintergrund ein roter Lieferwagen, im Hintergrund ein Haus mit Solarpaneelen auf dem Dach">
+      <rect width="520" height="330" rx="20" fill="#bfe3f5"/>
+      <circle cx="440" cy="62" r="30" fill="#ffe07a"/>
+      <g class="wolke" fill="#fff"><ellipse cx="96" cy="64" rx="38" ry="14"/><ellipse cx="126" cy="54" rx="24" ry="13"/><ellipse cx="300" cy="44" rx="28" ry="11"/></g>
+      <path d="M0 220Q90 186 190 206T380 196T520 204V330H0Z" fill="#9fcf8a"/>
+      <g id="haus" transform="translate(-28,0)" stroke="#22183a" stroke-width="2.5" stroke-linejoin="round">
+        <rect x="138" y="96" width="12" height="24" fill="#a8703f"/>
+        <rect x="58" y="150" width="116" height="66" fill="#fdfdf8"/>
+        <path d="M46 152L72 110H160L186 152Z" fill="#b5523b"/>
+        <path d="M76 116H156L172 146H60Z" fill="#2b3f7a" stroke-width="2"/>
+        <path d="M100 116L94 146M128 116L130 146M68 131H164" stroke="#7fa6e0" stroke-width="1.6"/>
+        <path d="M80 120l10 0-3 6h-10z" fill="#bcd4f5" stroke="none" opacity=".6"/>
+        <rect x="104" y="180" width="22" height="36" rx="3" fill="#5a3825"/>
+        <rect x="70" y="164" width="22" height="20" fill="#bfe3f5"/><path d="M81 164v20M70 174h22" stroke-width="1.6"/>
+        <rect x="140" y="164" width="22" height="20" fill="#bfe3f5"/><path d="M151 164v20M140 174h22" stroke-width="1.6"/>
+        <circle cx="121" cy="199" r="1.8" fill="#ffd54a" stroke="none"/>
+      </g>
+      <g id="lieferwagen" transform="translate(372,214) scale(.85)" stroke="#22183a" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M8-8H134V-88Q134-96 126-96H60Q52-96 48-88L45-80Q37-79 32-72L16-48Q6-46 4-38L2-16Q2-8 8-8Z" fill="#e8385f"/>
+        <path d="M47-80H134" stroke="#b8293f" stroke-width="2"/>
+        <path d="M36-70H62V-46H20Z" fill="#bfe3f5"/>
+        <path d="M66-80V-10M104-80V-10" stroke-width="2"/>
+        <path d="M70-40h8M98-40h-6" stroke-width="3" stroke-linecap="round"/>
+        <path d="M2-18H14M126-12H138" stroke-width="5" stroke-linecap="round"/>
+        <rect x="4" y="-36" width="8" height="6" rx="2" fill="#ffd54a" stroke-width="1.5"/>
+        <path d="M30-50h-8v-8" fill="#22183a" stroke-width="2"/>
+        <path d="M12-46h120" stroke="#ff7a96" stroke-width="2.5"/>
+        <circle cx="30" cy="-8" r="12" fill="#3b3357"/><circle cx="30" cy="-8" r="5" fill="#c9cdd6" stroke-width="1.5"/>
+        <circle cx="112" cy="-8" r="12" fill="#3b3357"/><circle cx="112" cy="-8" r="5" fill="#c9cdd6" stroke-width="1.5"/>
+      </g>
+      <path d="M0 256Q130 234 260 250T520 244V330H0Z" fill="#7cc072"/>
+      <path d="M0 330V280Q170 266 330 278T520 276V330Z" fill="#6ab05f"/>
+      <g fill="#e8385f"><circle cx="60" cy="292" r="4.5"/><circle cx="430" cy="300" r="4.5"/><circle cx="150" cy="310" r="4"/></g>
+      <g fill="#fff"><circle cx="78" cy="304" r="4"/><circle cx="452" cy="288" r="4"/><circle cx="372" cy="314" r="3.5"/></g>
+      <ellipse cx="250" cy="301" rx="55" ry="7" fill="#22183a" opacity=".18"/>
+      <g id="tNina" transform="translate(250,300) scale(1.25)"></g>
+    </svg>
+    <h1>Super Nina <span>Bros.</span></h1>
+    <button class="knopf gross" id="zuAbenteuern" style="margin-top:18px">Ninas große Abenteuer</button>
+  </div>
+</section>
+
+<section data-v="menu">
+  <div class="start liste">
+    <h2>Die Abenteuer</h2>
+    <div class="kapitel">
+      <button class="kap" data-ziel="verkehr" disabled><span class="nr">Das erste Abenteuer</span><b>Überleben im Straßenverkehr</b><span class="txt"></span></button>
+      <button class="kap" data-ziel="kabel" disabled><span class="nr">Das zweite Abenteuer</span><b>Kabelsalat</b><span class="txt"></span></button>
+      <button class="kap" data-ziel="katzen" disabled><span class="nr">Das dritte Abenteuer</span><b>Katzenrally</b><span class="txt">Kommt bald…</span></button>
+    </div>
+    <button class="knopf zart" id="zumTitel" style="margin-top:22px">Zur Startseite</button>
+  </div>
+</section>
+
+
+<section data-v="kabel">
+  <div class="anzeige">
+    <div>Verbunden <b id="kbVerb">0 / 10</b></div>
+    <div>Fehlversuche <b id="kbFehl">0</b></div>
+  </div>
+  <div class="szene">
+    <svg id="kbSvg" viewBox="0 0 1200 820" role="img" aria-label="Rohbau im Querschnitt mit drei Räumen und Kabelkanälen, davor ein großer offener Schaltkasten mit Kabelenden und Sicherungen">
+      <defs>
+        <pattern id="kbZiegel" width="44" height="22" patternUnits="userSpaceOnUse"><rect width="44" height="22" fill="#c9714f"/><path d="M0 1H44M0 12H44M22 1V12M1 12V22M43 12V22" stroke="#a65a3c" stroke-width="2"/></pattern>
+        <pattern id="kbBeton" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#a9adb5"/><circle cx="7" cy="9" r="1.6" fill="#8d929c"/><circle cx="21" cy="20" r="1.2" fill="#8d929c"/><circle cx="25" cy="6" r="1" fill="#c4c7cd"/></pattern>
+        <radialGradient id="kbGlow"><stop offset="0" stop-color="#fff3a0" stop-opacity=".95"/><stop offset=".35" stop-color="#ffd54a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd54a" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g id="kbHaus"></g>
+      <g id="kbDunkel"></g>
+      <g id="kbLampen"></g>
+      <g id="kbKasten"></g>
+      <g id="kbKabel"></g>
+      <g id="kbDraehte"></g>
+      <g id="kbKlemmen"></g>
+      <g id="kbNina"></g>
+      <g id="kbBlasen"></g>
+      <g id="kbFx"></g>
+    </svg>
+    <div class="deckblatt" id="kbStart">
+      <div class="zettel">
+        <h2>Kabelsalat</h2>
+        <p>Die Kabel liegen schon in den Kanälen, jetzt muss Nina sie nur noch im Schaltkasten an die richtigen Sicherungen klemmen. Aber welches Kabel kommt woher? Verfolge sie durch den Rohbau! Erst wenn alle richtig angeklemmt sind, geht im Hauptraum das Licht an.</p>
+        <button class="knopf" id="kbLos">Ans Werk</button>
+        <p class="klein" style="margin:10px 0 0">Erst ein Kabelende antippen, dann die passende Sicherung. Nochmal aufs Kabelende tippen löst es wieder.</p>
+      </div>
+    </div>
+    <div class="deckblatt" id="kbEnde" hidden>
+      <div class="zettel">
+        <h2>Es werde Licht!</h2>
+        <p id="kbEndtext"></p>
+        <button class="knopf" id="kbNochmal">Nochmal</button> <button class="knopf zart" data-ueber>Zu den Abenteuern</button>
+      </div>
+    </div>
+  </div>
+  <p class="hinweis" id="kbHinweis">Tippe ein Kabelende im Schaltkasten an.</p>
+</section>
+
+<section data-v="verkehr">
+  <div class="anzeige">
+    <div>Zeit <b id="vZeit">0 s</b></div>
+    <div>Strafzettel <b id="vStraf"></b></div>
+    <div>Weg <span class="wegbalken"><i id="vWeg"></i></span></div>
+  </div>
+  <div class="szene">
+    <svg id="vSvg" viewBox="0 0 1080 540" role="img" aria-label="Stadtstraße von oben: Nina fährt mit dem roten Lieferwagen, vorbei an Ampeln und Zebrastreifen">
+      <g id="vWelt"><g id="vBoden"></g><g id="vAmpeln"></g><g id="vQuer"></g><g id="vLeute"></g><g id="vVan"></g><g id="vBaeume"></g></g>
+      <g id="vBlasen"></g>
+      <g id="vFx"></g>
+    </svg>
+    <div class="deckblatt" id="vStart">
+      <div class="zettel">
+        <h2>Überleben im Straßenverkehr</h2>
+        <p>Nina muss mit dem Lieferwagen quer durch die Stadt zur Kundschaft. Bei Rot stehen bleiben, bei Grün fahren, und vor allem: Fußgänger am Zebrastreifen nicht übersehen! Die tauchen gerne ganz plötzlich auf. Drei Strafzettel, und es geht zur Nachschulung.</p>
+        <button class="knopf" id="vLos">Los geht's</button>
+        <p class="klein" style="margin:10px 0 0">Gas: Pfeil rechts oder hoch (D, W). Bremsen: Pfeil links oder runter (A, S) oder Leertaste. Am Handy: die zwei Knöpfe unter dem Bild.</p>
+      </div>
+    </div>
+    <div class="deckblatt" id="vEnde" hidden>
+      <div class="zettel">
+        <h2 id="vEndtitel"></h2>
+        <p id="vEndtext"></p>
+        <button class="knopf" id="vNochmal">Nochmal</button> <button class="knopf zart" data-ueber>Zu den Abenteuern</button>
+      </div>
+    </div>
+  </div>
+  <div class="pedale">
+    <button id="vBremse">Bremse</button>
+    <button id="vGas">Gas</button>
+  </div>
+  <p class="hilfe">Am Handy am besten quer halten.</p>
+</section>
+
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const S = ' stroke="#22183a" stroke-width="2" stroke-linejoin="round"';
+
+// ================= Nina =================
+// Steht mit den Füßen bei y=0, Kopf bei y=-132, Blick nach rechts (wie die Figuren im Ritter-Spiel).
+// Schwarze, wuschelige Locken, hochgesteckt zu einem Dutt.
+const NINA = {
+  haut: "#e9bd96",
+  haar: "#211c2b", glanz: "#4b4260",
+  oberteil: "#3aa6a0", oberteilHell: "#5cc4bd",
+  hose: "#3b4a7a",
+  schuhe: "#e8385f",
+  haargummi: "#ffd54a"
+};
+// großer Schraubenschlüssel, Griff in der Hand bei (0,-66), zeigt in Armrichtung weiter
+function schraubenschluessel() {
+  return '<rect x="-4.5" y="-72" width="9" height="56" rx="4" fill="#c9cdd6"' + S + '/>' +
+    '<path d="M-2-68v46" stroke="#eef1f8" stroke-width="2.5" stroke-linecap="round"/>' +
+    '<path d="M-6-18Q-16-14-15-2Q-14 6-8 8L-6-2H6L8 8Q14 6 15-2Q16-14 6-18Z" fill="#c9cdd6"' + S + '/>' +
+    '<circle cy="-11" r="2" fill="#9aa0b5"/>';
+}
+// Werkzeugkoffer, steht mit der Unterkante auf y=0
+function werkzeugkoffer() {
+  return '<path d="M-18-40v-8q0-6 6-6h24q6 0 6 6v8" fill="none" stroke="#22183a" stroke-width="7" stroke-linecap="round"/>' +
+    '<path d="M-18-40v-8q0-6 6-6h24q6 0 6 6v8" fill="none" stroke="#5a5f7a" stroke-width="3.5" stroke-linecap="round"/>' +
+    '<rect x="-38" y="-42" width="76" height="42" rx="6" fill="#e8385f"' + S + '/>' +
+    '<path d="M-38-28h76" stroke="#22183a" stroke-width="2"/><path d="M-36-26h72" stroke="#ff7a96" stroke-width="2"/>' +
+    '<rect x="-7" y="-33" width="14" height="10" rx="2" fill="#ffd54a"' + S + '/>' +
+    '<rect x="-30" y="-6" width="10" height="6" fill="#22183a"/><rect x="20" y="-6" width="10" height="6" fill="#22183a"/>';
+}
+// muskulöser Arm mit kurzem T-Shirt-Ärmel, Schulter oben bei (0,-112), Hand bei (0,-64)
+function muskelArm(c) {
+  return '<path d="M-5-112Q0-116 5-112Q7-104 6-97Q7.5-91 5.5-84Q6.5-77 4.5-68H-4.5Q-6-77-5-84Q-7-91-6-97Q-7.5-104-5-112Z" fill="' + c.haut + '"' + S + '/>' +
+    '<path d="M3.5-94q2.5 4 0 8M-3-80q-1 3 0 6" stroke="#d8a785" stroke-width="1.2" fill="none" stroke-linecap="round"/>' +
+    '<path d="M-6-112Q0-118 6.5-112Q8.5-105 7.5-99H-7Q-8.5-105-6-112Z" fill="' + c.oberteil + '"' + S + '/>' +
+    '<circle cy="-64" r="5.5" fill="' + c.haut + '"' + S + '/>';
+}
+// Nina von vorne, Füße bei y=0. Links (vom Betrachter) ein kleiner Schraubenschlüssel, rechts die Werkzeugkiste.
+function figurNinaVorne(p = "v") {
+  const c = NINA, s = S;
+  const locke = (x, y, r) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c.haar + '"' + s + '/>';
+  const kringel = (x, y) => '<path d="M' + x + ' ' + y + 'q4-3 5 1t-4 3" stroke="' + c.glanz + '" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+  const lose = (x, d) => '<path d="M' + x + ' -136q' + (5 * d) + ' 4 ' + d + ' 8q' + (-4 * d) + ' 4 ' + d + ' 8" stroke="#22183a" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  const schluessel = (x, w) => '<g transform="translate(' + x + ',0) rotate(' + w + ',0,-64) translate(0,-64) scale(.5) translate(0,64)">' + schraubenschluessel() + '</g>';
+  const arm = (x) => '<g transform="translate(' + x + ',0)' + (x < 0 ? ' scale(-1,1)' : '') + '">' + muskelArm(c) + '</g>';
+  const hand = (x) => '<circle cx="' + x + '" cy="-64" r="5.5" fill="' + c.haut + '"' + s + '/>';
+  return (
+    // hintere Locken
+    locke(-14, -126, 6) + locke(14, -126, 6) + locke(-16, -136, 6.5) + locke(16, -136, 6.5) +
+    // Schuhe, darüber weite Hip-Hop-Hose, die unten aufliegt
+    '<path d="M-3-6h-17q-9 1-9 6h26z" fill="' + c.schuhe + '"' + s + '/><path d="M3-6h17q9 1 9 6H3z" fill="' + c.schuhe + '"' + s + '/>' +
+    '<path d="M-28-1h25M3-1h25" stroke="#fff" stroke-width="2"/>' +
+    '<path d="M-15-74H15Q22-40 25-11Q26-4 19-4H5Q2-4 2-9L1-40H-1L-2-9Q-2-4-5-4H-19Q-26-4-25-11Q-22-40-15-74Z" fill="' + c.hose + '"' + s + '/>' +
+    '<path d="M-22-13q9 4 18 0M4-13q9 4 18 0M-17-34q4 5 0 10M17-34q-4 5 0 10M0-74v30" stroke="#2a3660" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    // Oberkörper, breite Schultern
+    '<path d="M-14-64Q-11-78-13-90Q-17-98-18-106Q-12-117 0-117Q12-117 18-106Q17-98 13-90Q11-78 14-64Q0-60-14-64Z" fill="' + c.oberteil + '"' + s + '/>' +
+    '<path d="M-10-97q4 5 9 1M1-96q4 4 9-1" stroke="#2f8a85" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
+    '<path d="M-13-70Q0-66 13-70" stroke="' + c.oberteilHell + '" stroke-width="3" fill="none"/>' +
+    '<path d="M-6-117q6 6 12 0" stroke="' + c.oberteilHell + '" stroke-width="3" fill="none"/>' +
+    // Arme, Schraubenschlüssel, Werkzeugkiste
+    arm(-19) + arm(19) +
+    '<g transform="translate(19,-28) scale(.7)">' + werkzeugkoffer() + '</g>' +
+    schluessel(-19, 150) +
+    hand(-19) + hand(19) +
+    // Hals und Kopf
+    '<rect x="-5" y="-122" width="10" height="8" fill="' + c.haut + '"/>' +
+    '<circle cy="-132" r="14" fill="' + c.haut + '"' + s + '/>' +
+    '<circle cx="-14" cy="-131" r="3" fill="' + c.haut + '"' + s + '/><circle cx="14" cy="-131" r="3" fill="' + c.haut + '"' + s + '/>' +
+    // Haaransatz mit Locken
+    '<path d="M-15-130Q-17-148 0-149Q17-148 15-130Q12-138 6-140Q0-136-6-140Q-12-138-15-130Z" fill="' + c.haar + '"' + s + '/>' +
+    locke(-11, -144, 5.5) + locke(-3, -148, 5.5) + locke(5, -148, 5.5) + locke(12, -143, 5) +
+    // Gesicht von vorne
+    '<g class="auge"><circle cx="-5" cy="-133" r="1.9" fill="#22183a"/><circle cx="5" cy="-133" r="1.9" fill="#22183a"/></g>' +
+    '<path d="M-8-138l5-1M3-139l5 1" stroke="#22183a" stroke-width="1.6" stroke-linecap="round"/>' +
+    '<circle cx="-8" cy="-127" r="2.6" fill="#f29a9a" opacity=".55"/><circle cx="8" cy="-127" r="2.6" fill="#f29a9a" opacity=".55"/>' +
+    '<path d="M-4-125q4 3.5 8 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    // eine lose Strähne fällt seitlich über Hals und Schulter
+    '<path d="M-13-136q-6 6-3 12q4 6-1 11q-5 5-1 10q3 3 0 6" stroke="#22183a" stroke-width="6.5" fill="none" stroke-linecap="round"/>' +
+    '<path d="M-13-136q-6 6-3 12q4 6-1 11q-5 5-1 10q3 3 0 6" stroke="' + c.haar + '" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
+  );
+}
+function figurNina(p = "n") {
+  const c = NINA, s = S;
+  const locke = (x, y, r) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c.haar + '"' + s + '/>';
+  const kringel = (x, y) => '<path d="M' + x + ' ' + y + 'q4-3 5 1t-4 3" stroke="' + c.glanz + '" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+  return (
+    // hinterer Arm
+    '<g id="' + p + 'ArmH"><g transform="translate(-8,0)">' + muskelArm(c) + '</g></g>' +
+    // Schuhe, darüber weite Hip-Hop-Hose
+    '<path d="M-17-6h15v6h-17q-1-4 2-6z" fill="' + c.schuhe + '"' + s + '/><path d="M2-6h15q9 1 9 6H2z" fill="' + c.schuhe + '"' + s + '/>' +
+    '<path d="M-19-1h17M2-1h24" stroke="#fff" stroke-width="2"/>' +
+    '<path d="M-15-74H15Q21-40 23-11Q23-4 17-4H-17Q-23-4-23-11Q-21-40-15-74Z" fill="' + c.hose + '"' + s + '/>' +
+    '<path d="M1-58V-8M-20-13q9 4 18 0M3-13q9 4 18 0M-14-36q4 5 0 10" stroke="#2a3660" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    // Pulli
+    '<path d="M-14-64Q-11-80-14-96Q-16-102-16-106Q-11-117 0-117Q11-117 16-106Q20-97 14-89Q10-79 14-64Q0-60-14-64Z" fill="' + c.oberteil + '"' + s + '/>' +
+    '<path d="M-13-70Q0-66 13-70" stroke="' + c.oberteilHell + '" stroke-width="3" fill="none"/>' +
+    '<path d="M-5-112q5 5 10 0" stroke="' + c.oberteilHell + '" stroke-width="3" fill="none"/>' +
+    // Hals und hintere Locken (hinter dem Kopf)
+    '<rect x="-5" y="-122" width="10" height="10" fill="' + c.haut + '"/>' +
+    locke(-12, -126, 6) + locke(-14, -136, 6.5) +
+    // Dutt am Hinterkopf (hinter dem Kopf gezeichnet)
+    '<g transform="translate(-6,4) rotate(-80,-1,-147)"><g class="dutt">' +
+      '<ellipse cx="-1" cy="-152" rx="9" ry="3.2" fill="' + c.haargummi + '"' + s + '/>' +
+      '<g transform="translate(-1,-154) scale(.5) translate(1,154)">' + locke(-6, -160, 7.5) + locke(4, -161, 7) + locke(-11, -166, 6) + locke(0, -169, 6.5) + locke(9, -167, 5.5) + locke(-5, -175, 5.5) + locke(5, -176, 4.5) +
+      kringel(-9, -163) + kringel(1, -171) + kringel(5, -160) +
+      '<path d="M11-172q6-4 7 2t-5 4" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M-14-171q-7-3-7 3t5 4" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    '</g></g></g>' +
+    // Kopf
+    '<circle cy="-132" r="13" fill="' + c.haut + '"' + s + '/>' +
+    // Haaransatz: Locken über Stirn und Hinterkopf
+    '<path d="M-14-128Q-17-146 -2-147Q12-148 13-137Q9-140 5-139Q2-143-3-140Q-7-140-9-135Q-10-130-14-126Z" fill="' + c.haar + '"' + s + '/>' +
+    locke(-9, -144, 5.5) + locke(-1, -147, 5.5) + locke(7, -145, 5) + locke(12, -139, 3.8) +
+    // lose Locken, die heraushängen
+    '<path d="M13-138q5 4 1 8q-4 4 1 8" stroke="#22183a" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+    '<path d="M-14-131q-6 6-2 11q4 5-1 10q-5 5-1 10q3 3 0 6" stroke="#22183a" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+    kringel(-12, -146) + kringel(2, -150) +
+    // Gesicht
+    '<path d="M12.5-135q4 3 0 6" fill="' + c.haut + '"' + s + '/>' +
+    '<g class="auge"><circle cx="6" cy="-133" r="1.9" fill="#22183a"/></g>' +
+    '<path d="M3-137.5l5-1" stroke="#22183a" stroke-width="1.6" stroke-linecap="round"/>' +
+    '<circle cx="3" cy="-127" r="2.6" fill="#f29a9a" opacity=".55"/>' +
+    '<path d="M5-125.5q4 3 7.5 0" stroke="#22183a" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    // vorderer Arm (winkt)
+    '<g id="' + p + 'Arm">' + schraubenschluessel() + muskelArm(c) + '</g>'
+  );
+}
+
+// Startbild: Nina steht und schaut nach vorne
+$("tNina").innerHTML = figurNinaVorne("t");
+
+// ================= HIER ANPASSEN: Überleben im Straßenverkehr =================
+const VK_TEMPO = 320;          // Höchsttempo
+const VK_GAS = 260;            // wie schnell der Wagen beschleunigt
+const VK_BREMSE = 640;         // wie stark die Bremse wirkt
+const VK_ROLLEN = 90;          // so schnell wird er ohne Gas langsamer
+const VK_STRAFZETTEL = 3;      // so viele Fehler sind erlaubt
+const VK_STRECKE = 3800;       // Länge der Strecke
+const VK_NINA = ["Auf zur Kundschaft!", "Hoffentlich passt der Stecker…", "Ganz entspannt, Nina.", "Welche Hausnummer war das nochmal?"];
+const VK_NINA_UPS = ["Wo kommt der denn her?!", "Den hab ich gar nicht gesehen!", "Huch! Sorry!", "Ups, schon wieder einer…"];
+const VK_FUSS_SAUER = ["Hey! Zebrastreifen!", "Siehst du mich nicht?!", "Ich hab Vorrang!", "Na servas!"];
+const VK_FUSS_WARTEN = ["Darf ich mal?", "Ähm… hallo?", "Danke fürs Warten!"];
+const VK_ROT = ["Trrrillll! Das war rot!", "Halt! Rot!"];
+const VK_NINA_ROT = ["Das war doch noch orange!", "Oje, die Ampel…"];
+const VK_HUPEN = ["Tuuut! Es ist grün!", "Hallo, grün!", "Tuut tuut!"];
+const VK_KUNDE = "Endlich! Die Anlage spinnt!";
+// ================= ENDE ANPASSEN =================
+
+const NS = "http://www.w3.org/2000/svg";
+const zufall = a => a[Math.floor(Math.random() * a.length)];
+function blaseHTML(p) {
+  return '<g id="' + p + '" opacity="0"><rect id="' + p + 'R" rx="12" height="40" fill="#fff" stroke="#22183a" stroke-width="2.5"/><path id="' + p + 'S" d="M0 0l10 14l8-14z" fill="#fff" stroke="#22183a" stroke-width="2.5" stroke-linejoin="round"/><text id="' + p + 'T" font-family="Nunito,sans-serif" font-weight="700" font-size="19" fill="#22183a"></text></g>';
+}
+function zeichneBlase(p, b, kopfX, kopfY, dt, lo = 10, hi = 1070) {
+  b.rest -= dt;
+  const an = b.rest > 0 && b.text;
+  $(p).setAttribute("opacity", an ? 1 : 0);
+  if (!an) return;
+  if ($(p + "T").textContent !== b.text) $(p + "T").textContent = b.text;
+  const breite = b.text.length * 10 + 28;
+  const bx = Math.min(hi - breite, Math.max(lo, kopfX - breite / 2)), by = Math.max(4, kopfY - 50);
+  $(p + "R").setAttribute("x", bx); $(p + "R").setAttribute("y", by); $(p + "R").setAttribute("width", breite);
+  $(p + "T").setAttribute("x", bx + 14); $(p + "T").setAttribute("y", by + 27);
+  $(p + "S").setAttribute("transform", "translate(" + Math.min(bx + breite - 24, Math.max(bx + 8, kopfX - 9)) + "," + (by + 38) + ")");
+}
+function effekt(ebene, x, y, text, farbe) {
+  const t = document.createElementNS(NS, "text");
+  t.setAttribute("x", x); t.setAttribute("y", y); t.setAttribute("text-anchor", "middle");
+  t.setAttribute("font-family", "Caveat,cursive"); t.setAttribute("font-size", "40"); t.setAttribute("fill", farbe || "#22183a");
+  t.setAttribute("stroke", "#fff"); t.setAttribute("stroke-width", "1"); t.setAttribute("class", "puh"); t.textContent = text;
+  $(ebene).appendChild(t);
+  setTimeout(() => t.remove(), 1700);
+}
+
+const VERKEHR = (() => {
+  const VW = 1080, SPUR = 310, ROAD_O = 190, ROAD_U = 350, KREUZ = 70, HALT = 82;
+  const VAN_L = 60, VAN_B = 26;
+  let elemente, ampeln, zebras, leute, quer, van, modus, zeit, straf, hupen, t, blasen, endT, gas, bremse, redeT, ziel, cam;
+  $("vBlasen").innerHTML = blaseHTML("vBN") + blaseHTML("vBF") + blaseHTML("vBP");
+  // ---- Bilder von oben ----
+  const VAN = '<g>' +
+    '<rect x="-62" y="-28" width="124" height="56" rx="11" fill="#22183a" opacity=".2" transform="translate(4,5)"/>' +
+    '<rect x="-60" y="-26" width="120" height="52" rx="10" fill="#e8385f"' + S + '/>' +
+    '<rect x="-52" y="-21" width="76" height="42" rx="6" fill="#f25a76"' + S + '/>' +
+    '<path d="M-46-14h64M-46 0h64M-46 14h64" stroke="#e8385f" stroke-width="2"/>' +
+    '<path d="M28-22L42-18V18L28 22Z" fill="#2b3f7a"' + S + '/>' +
+    '<rect x="26" y="-33" width="8" height="7" rx="2" fill="#e8385f"' + S + '/><rect x="26" y="26" width="8" height="7" rx="2" fill="#e8385f"' + S + '/>' +
+    '<rect x="55" y="-21" width="5" height="9" rx="2" fill="#ffd54a"/><rect x="55" y="12" width="5" height="9" rx="2" fill="#ffd54a"/>' +
+    '<rect x="-61" y="-21" width="4" height="8" fill="#b8293f"/><rect x="-61" y="13" width="4" height="8" fill="#b8293f"/>' +
+    '<g id="vBremslicht" opacity="0"><circle cx="-62" cy="-17" r="7" fill="#ff3b3b" opacity=".6"/><circle cx="-62" cy="17" r="7" fill="#ff3b3b" opacity=".6"/></g></g>';
+  const FARBEN = ["#5b8dd6", "#8a5a9e", "#ffb300", "#4f8a4f", "#e8879f", "#c98d5a"];
+  const HAARE = ["#22183a", "#8b5a2b", "#e8c35a", "#b33a4f", "#9aa0b5"];
+  function fussgaenger() {
+    const f = zufall(FARBEN), h = zufall(HAARE);
+    return '<g class="beine"><ellipse cx="-5" cy="6" rx="3.5" ry="5" fill="#3b3357"/><ellipse cx="5" cy="6" rx="3.5" ry="5" fill="#3b3357"/></g>' +
+      '<ellipse rx="13" ry="8" fill="' + f + '"' + S + '/>' +
+      '<circle r="7" fill="#f2c9a5"' + S + '/><path d="M-7-1a7 7 0 0 1 14 0q-7-4-14 0z" fill="' + h + '"/>';
+  }
+  function autoOben(farbe) {
+    return '<rect x="-23" y="-40" width="46" height="80" rx="11" fill="' + farbe + '"' + S + '/>' +
+      '<path d="M-17 14h34l-4 12h-26z" fill="#2b3f7a"' + S + '/><rect x="-17" y="-24" width="34" height="34" rx="5" fill="' + farbe + '" stroke="#22183a" stroke-width="1.5" opacity=".9"/>' +
+      '<rect x="-19" y="35" width="8" height="4" rx="2" fill="#ffd54a"/><rect x="11" y="35" width="8" height="4" rx="2" fill="#ffd54a"/>';
+  }
+  function baum(x, y, r) {
+    return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#4f8a4f" stroke="#2f4f35" stroke-width="3"/><circle cx="' + (x - r * .3) + '" cy="' + (y - r * .3) + '" r="' + (r * .45) + '" fill="#6aa866"/><circle cx="' + (x + r * .35) + '" cy="' + (y + r * .2) + '" r="' + (r * .3) + '" fill="#5a9a62"/>';
+  }
+  function haus(x, y, b, h, oben) {
+    const farbe = zufall(["#b5523b", "#c98d5a", "#8d93b3", "#a8703f", "#6b8fb3"]);
+    let o = '<rect x="' + x + '" y="' + y + '" width="' + b + '" height="' + h + '" fill="' + farbe + '" stroke="#22183a" stroke-width="3"/>';
+    o += '<path d="M' + x + ' ' + (y + h / 2) + 'h' + b + '" stroke="#22183a" stroke-width="2.5" opacity=".6"/>';
+    o += '<path d="M' + x + ' ' + y + 'l' + (h / 2) + ' ' + (h / 2) + 'l' + (-h / 2) + ' ' + (h / 2) + 'M' + (x + b) + ' ' + y + 'l' + (-h / 2) + ' ' + (h / 2) + 'l' + (h / 2) + ' ' + (h / 2) + '" stroke="#22183a" stroke-width="2" fill="none" opacity=".45"/>';
+    if (Math.random() < 0.3) o += '<rect x="' + (x + b * .25) + '" y="' + (oben ? y + 6 : y + h / 2 + 6) + '" width="' + (b * .5) + '" height="' + (h / 2 - 12) + '" fill="#2b3f7a" stroke="#22183a" stroke-width="2"/><path d="M' + (x + b / 2) + ' ' + (oben ? y + 6 : y + h / 2 + 6) + 'v' + (h / 2 - 12) + '" stroke="#7fa6e0" stroke-width="1.5"/>';
+    return o;
+  }
+  // ---- Strecke bauen ----
+  function strecke() {
+    elemente = []; ampeln = []; zebras = [];
+    let x = 750, letzte = "";
+    while (x < VK_STRECKE - 700) {
+      const art = letzte === "ampel" ? "zebra" : (Math.random() < 0.55 ? "zebra" : "ampel");
+      if (art === "ampel") ampeln.push({x, phase: "gruen", t: 2 + Math.random() * 3, nah: false, vorbei: false, wartet: 0, gehupt: false, spawn: 0});
+      else zebras.push({x, fertig: false, trig: 0});
+      letzte = art;
+      x += art === "ampel" ? 640 + Math.random() * 200 : 500 + Math.random() * 220;
+    }
+    ziel = VK_STRECKE - 320;
+    const kreuzungen = ampeln.map(a => a.x);
+    const inKreuzung = (x, rand) => kreuzungen.some(k => Math.abs(x - k) < KREUZ + rand);
+    let o = '<rect width="' + VK_STRECKE + '" height="540" fill="#a8cf8e"/>';
+    // Häuser oben und unten
+    for (const oben of [true, false]) {
+      let hx = 10;
+      while (hx < VK_STRECKE) {
+        const b = 100 + Math.random() * 70, h = 84 + Math.random() * 30;
+        if (inKreuzung(hx + b / 2, b / 2 + 20) || (oben && hx < ziel + 170 && hx + b > ziel - 90)) { hx += 60; continue; }
+        o += haus(hx, oben ? 140 - h : 400, b, h, oben);
+        hx += b + 18 + Math.random() * 40;
+      }
+    }
+    // Gehsteige und Straße
+    o += '<rect y="150" width="' + VK_STRECKE + '" height="40" fill="#d9d2c3"/><rect y="350" width="' + VK_STRECKE + '" height="40" fill="#d9d2c3"/>';
+    o += '<path d="M0 190H' + VK_STRECKE + 'M0 350H' + VK_STRECKE + '" stroke="#9a937f" stroke-width="4"/>';
+    o += '<rect y="' + ROAD_O + '" width="' + VK_STRECKE + '" height="' + (ROAD_U - ROAD_O) + '" fill="#5a5f6e"/>';
+    o += '<path d="M0 270H' + VK_STRECKE + '" stroke="#fff" stroke-width="4" stroke-dasharray="36 28"/>';
+    o += '<path d="M0 197H' + VK_STRECKE + 'M0 343H' + VK_STRECKE + '" stroke="#fff" stroke-width="2.5" opacity=".7"/>';
+    // Kreuzungen
+    for (const a of ampeln) {
+      const L = a.x;
+      o += '<rect x="' + (L - KREUZ - 40) + '" y="0" width="' + (2 * KREUZ + 80) + '" height="540" fill="#d9d2c3"/>';
+      o += '<rect x="' + (L - KREUZ) + '" y="0" width="' + (2 * KREUZ) + '" height="540" fill="#5a5f6e"/>';
+      o += '<path d="M' + L + ' 0V' + (ROAD_O - 10) + 'M' + L + ' ' + (ROAD_U + 10) + 'V540" stroke="#fff" stroke-width="4" stroke-dasharray="30 24"/>';
+      o += '<path d="M' + (L - HALT) + ' 274V346" stroke="#fff" stroke-width="8"/>';
+      o += '<path d="M' + (L + HALT) + ' 194V266" stroke="#fff" stroke-width="8"/>';
+      o += '<path d="M' + (L - 66) + ' ' + (ROAD_O - 12) + 'H' + L + 'M' + L + ' ' + (ROAD_U + 12) + 'H' + (L + 66) + '" stroke="#fff" stroke-width="8"/>';
+    }
+    // Zebrastreifen
+    for (const z of zebras) {
+      for (let y = ROAD_O + 6; y < ROAD_U - 6; y += 20) o += '<rect x="' + z.x + '" y="' + y + '" width="56" height="11" fill="#fff"/>';
+      o += '<rect x="' + (z.x + 18) + '" y="352" width="20" height="36" rx="4" fill="#5b8dd6" stroke="#22183a" stroke-width="2"/><path d="M' + (z.x + 22) + ' 380l6-20 6 20" stroke="#fff" stroke-width="2.5" fill="none"/>';
+    }
+    // Ziel: Haus der Kundschaft mit Photovoltaik
+    o += '<g transform="translate(' + (ziel - 70) + ',22)"><rect width="220" height="118" fill="#b5523b" stroke="#22183a" stroke-width="3"/><path d="M0 59h220" stroke="#22183a" stroke-width="2.5" opacity=".6"/>' +
+      '<rect x="20" y="8" width="180" height="44" fill="#2b3f7a" stroke="#22183a" stroke-width="2.5"/><path d="M50 8v44M80 8v44M110 8v44M140 8v44M170 8v44M20 30h180" stroke="#7fa6e0" stroke-width="1.8"/>' +
+      '<rect x="20" y="66" width="180" height="44" fill="#2b3f7a" stroke="#22183a" stroke-width="2.5"/><path d="M50 66v44M80 66v44M110 66v44M140 66v44M170 66v44M20 88h180" stroke="#7fa6e0" stroke-width="1.8"/></g>';
+    o += '<g transform="translate(' + (ziel + 10) + ',170)"><rect x="-40" y="-14" width="80" height="28" rx="6" fill="#fffdf5" stroke="#22183a" stroke-width="2.5"/><text y="7" text-anchor="middle" font-family="Caveat,cursive" font-size="24" fill="#22183a">Kundschaft</text></g>';
+    o += '<path d="M' + (ziel + 60) + ' 274V346" stroke="#ffd54a" stroke-width="8" stroke-dasharray="12 8"/>';
+    $("vBoden").innerHTML = o;
+    // Ampeln (Lichter werden laufend umgeschaltet)
+    $("vAmpeln").innerHTML = ampeln.map((a, i) =>
+      '<g transform="translate(' + (a.x - HALT - 30) + ',372)"><path d="M28 0h14" stroke="#22183a" stroke-width="5"/><rect x="-34" y="-14" width="68" height="28" rx="8" fill="#22183a"/>' +
+      '<circle id="vA' + i + 'r" cx="-20" r="9"/><circle id="vA' + i + 'g" r="9"/><circle id="vA' + i + 'n" cx="20" r="9"/></g>' +
+      '<g transform="translate(' + (a.x + HALT + 30) + ',168) rotate(180)"><path d="M28 0h14" stroke="#22183a" stroke-width="5"/><rect x="-34" y="-14" width="68" height="28" rx="8" fill="#22183a"/>' +
+      '<circle id="vA' + i + 'r2" cx="-20" r="9"/><circle id="vA' + i + 'g2" r="9"/><circle id="vA' + i + 'n2" cx="20" r="9"/></g>').join("");
+    // Bäume an den Zebrastreifen (dahinter verstecken sich die Fußgänger)
+    let b = "";
+    for (const z of zebras) b += baum(z.x + 28 + (Math.random() - 0.5) * 14, 150, 34) + baum(z.x + 28 + (Math.random() - 0.5) * 14, 392, 34);
+    for (let x = 300; x < VK_STRECKE; x += 380 + Math.random() * 300) if (!inKreuzung(x, 60) && !zebras.some(z => Math.abs(z.x + 28 - x) < 90)) b += baum(x, Math.random() < .5 ? 160 : 382, 22);
+    $("vBaeume").innerHTML = b;
+  }
+  function reset() {
+    strecke();
+    $("vLeute").innerHTML = ""; $("vQuer").innerHTML = ""; $("vFx").innerHTML = "";
+    leute = []; quer = [];
+    $("vVan").innerHTML = VAN;
+    van = {x: 120, v: 0};
+    modus = "start"; zeit = 0; straf = 0; hupen = 0; t = 0; endT = 0; gas = false; bremse = false; redeT = 5;
+    blasen = {n: {text: "", rest: 0}, f: {text: "", rest: 0, x: 0, y: 0}, p: {text: "", rest: 0, x: 0, y: 0}};
+    anzeige(); zeichne(0);
+    $("vStart").hidden = false; $("vEnde").hidden = true;
+  }
+  function start() { reset(); $("vStart").hidden = true; modus = "spiel"; blasen.n = {text: "Gas geben!", rest: 2}; }
+  function anzeige() {
+    $("vZeit").textContent = Math.floor(zeit) + " s";
+    $("vStraf").innerHTML = Array.from({length: VK_STRAFZETTEL}, (_, i) => '<span class="zettelchen' + (i < straf ? "" : " leer") + '">■</span>').join(" ");
+    $("vWeg").style.width = Math.min(100, Math.max(0, (van.x - 120) / (ziel - 120) * 100)) + "%";
+  }
+  function strafzettel(grund, x, y) {
+    straf++;
+    effekt("vFx", x - cam, y, grund, "#e8385f");
+    anzeige();
+    if (straf >= VK_STRAFZETTEL) { modus = "nachschulung"; endT = 0; gas = false; }
+  }
+  // ---- Ampel-Phasen: grün, grün blinkt, orange, rot ----
+  function schalte(a, dt) {
+    a.t -= dt;
+    if (a.t > 0) return;
+    if (a.phase === "gruen") { a.phase = "blinken"; a.t = 2; }
+    else if (a.phase === "blinken") { a.phase = "gelb"; a.t = 1.3; }
+    else if (a.phase === "gelb") { a.phase = "rot"; a.t = 3.4 + Math.random() * 1.2; }
+    else { a.phase = "gruen"; a.t = 3 + Math.random() * 3; a.wartet = 0; a.gehupt = false; }
+  }
+  const istRot = a => a.phase === "rot";
+  function neuerFussgaenger(z, vonUnten) {
+    const el = document.createElementNS(NS, "g"); el.innerHTML = fussgaenger(); $("vLeute").appendChild(el);
+    leute.push({el, x: z.x + 28, y: vonUnten ? 400 : 140, dir: vonUnten ? -1 : 1, v: 65 + Math.random() * 30, getroffen: false, gewartet: false, schritt: Math.random() * 6});
+  }
+  function tick(dt) {
+    t += dt;
+    if (modus === "spiel" || modus === "nachschulung" || modus === "da") {
+      if (modus === "spiel") zeit += dt;
+      // Fahren
+      const vorher = van.x + VAN_L;
+      if (modus === "spiel" && gas && !bremse) van.v = Math.min(VK_TEMPO, van.v + VK_GAS * dt);
+      else if (bremse || modus !== "spiel") van.v = Math.max(0, van.v - VK_BREMSE * dt);
+      else van.v = Math.max(0, van.v - VK_ROLLEN * dt);
+      if (modus === "da") { const rest = ziel - (van.x + VAN_L); van.v = Math.max(0, Math.min(van.v, rest * 3)); }
+      van.x += van.v * dt;
+      const vorne = van.x + VAN_L;
+      // Ampeln
+      ampeln.forEach((a, i) => {
+        schalte(a, dt);
+        const stop = a.x - HALT;
+        if (!a.nah && stop - vorne < 520 && stop - vorne > 0) { a.nah = true; if (a.phase === "gruen") a.t = Math.min(a.t, 0.2 + Math.random() * 2.2); }
+        if (modus === "spiel" && !a.vorbei && vorher < stop && vorne >= stop) {
+          a.vorbei = true;
+          if (istRot(a)) { blasen.p = {text: zufall(VK_ROT), rest: 2, x: a.x - HALT - 30, y: 360}; blasen.n = {text: zufall(VK_NINA_ROT), rest: 2}; strafzettel("Rot!", a.x - HALT, 250); }
+        }
+        // Hupen, wenn man bei Grün stehen bleibt
+        if (modus === "spiel" && !a.vorbei && van.v < 5 && stop - vorne < 150 && stop - vorne > -5 && (a.phase === "gruen" || a.phase === "blinken")) {
+          a.wartet += dt;
+          if (a.wartet > 1.8 && !a.gehupt) { a.gehupt = true; hupen++; blasen.f = {text: zufall(VK_HUPEN), rest: 1.8, x: van.x - 200, y: 300}; effekt("vFx", 40, 300, "Tuuut!", "#22183a"); }
+        }
+        // Querverkehr fährt, wenn wir Rot haben
+        if (Math.abs(a.x - (cam + VW / 2)) < 900) {
+          a.spawn -= dt;
+          if (istRot(a) && a.t > 1 && a.spawn <= 0) {
+            a.spawn = 1.6 + Math.random() * 1.2;
+            const dir = Math.random() < 0.5 ? 1 : -1;
+            const el = document.createElementNS(NS, "g"); el.innerHTML = autoOben(zufall(["#5b8dd6", "#ffb300", "#4f8a4f", "#fdfdf8", "#8a5a9e"])); $("vQuer").appendChild(el);
+            quer.push({el, a, x: a.x + (dir > 0 ? -35 : 35), y: dir > 0 ? -60 : 600, dir, v: 230, gehupt: false});
+          }
+        }
+        const leuchte = (id, an, farbe) => $(id).setAttribute("fill", an ? farbe : "#3b3357");
+        const rot = a.phase === "rot", gelb = a.phase === "gelb", gruen = a.phase === "gruen" || (a.phase === "blinken" && Math.floor(a.t * 2) % 2 === 1);
+        leuchte("vA" + i + "r", rot, "#ff4b5c"); leuchte("vA" + i + "g", gelb, "#ffb300"); leuchte("vA" + i + "n", gruen, "#5fd17a");
+        leuchte("vA" + i + "r2", rot, "#ff4b5c"); leuchte("vA" + i + "g2", gelb, "#ffb300"); leuchte("vA" + i + "n2", gruen, "#5fd17a");
+      });
+      // Zebrastreifen: Fußgänger tauchen plötzlich auf
+      for (const z of zebras) {
+        if (z.fertig) continue;
+        const d = z.x - vorne;
+        if (!z.trig) { z.vonUnten = Math.random() < 0.5; z.trig = z.vonUnten ? 330 + Math.random() * 90 : 210 + Math.random() * 100; z.kommt = Math.random() < 0.85; }
+        if (d <= z.trig) {
+          z.fertig = true;
+          if (z.kommt && modus === "spiel") {
+            neuerFussgaenger(z, z.vonUnten);
+            if (Math.random() < 0.3) setTimeout(() => { if (modus === "spiel") neuerFussgaenger(z, !z.vonUnten); }, 700 + Math.random() * 900);
+          }
+        }
+      }
+      // Fußgänger bewegen
+      for (let i = leute.length - 1; i >= 0; i--) {
+        const p = leute[i];
+        const naechstesY = p.y + p.dir * p.v * dt;
+        const blockiert = Math.abs(p.x - van.x) < VAN_L + 12 && Math.abs(naechstesY - SPUR) < VAN_B + 12 && Math.abs(p.y - SPUR) >= VAN_B + 10;
+        if (blockiert && !p.getroffen) {
+          if (!p.gewartet) { p.gewartet = true; blasen.f = {text: zufall(VK_FUSS_WARTEN), rest: 1.5, x: p.x, y: p.y}; }
+        } else { p.y = naechstesY; p.schritt += dt * 12; }
+        // erwischt? (nur die Front des Wagens zählt)
+        if (modus === "spiel" && !p.getroffen && van.v > 20 && Math.abs(p.y - SPUR) < VAN_B + 8 && p.x > van.x + VAN_L - 22 && p.x < van.x + VAN_L + 12) {
+          p.getroffen = true; p.v = 200;
+          van.v = 0;
+          blasen.f = {text: zufall(VK_FUSS_SAUER), rest: 2, x: p.x, y: p.y};
+          blasen.n = {text: zufall(VK_NINA_UPS), rest: 2};
+          strafzettel("Hoppla!", p.x, p.y - 30);
+        }
+        if (p.y < 110 || p.y > 430) { p.el.remove(); leute.splice(i, 1); continue; }
+        const hops = p.getroffen ? Math.abs(Math.sin(t * 20)) * 4 : 0;
+        p.el.setAttribute("transform", "translate(" + p.x.toFixed(1) + "," + (p.y - hops).toFixed(1) + ") rotate(" + (p.dir > 0 ? 0 : 180) + ")");
+        const bein = Math.sin(p.schritt) * 4;
+        p.el.firstChild.setAttribute("transform", "translate(0," + bein.toFixed(1) + ")");
+      }
+      // Querverkehr bewegen
+      for (let i = quer.length - 1; i >= 0; i--) {
+        const q = quer[i], L = q.a.x;
+        let ny = q.y + q.dir * q.v * dt;
+        const vorneY = ny + q.dir * 40;
+        const imKreuz = y => y > ROAD_O - 14 && y < ROAD_U + 14;
+        // vor der Kreuzung anhalten, wenn sie Rot haben oder der Lieferwagen drinsteht
+        const vanDrin = van.x + VAN_L > L - KREUZ - 10 && van.x - VAN_L < L + KREUZ + 10;
+        const schonDrin = imKreuz(q.y + q.dir * 40) || imKreuz(q.y);
+        if (!schonDrin && imKreuz(vorneY) && (!istRot(q.a) || vanDrin)) { ny = q.y; if (vanDrin && !q.gehupt && istRot(q.a)) { q.gehupt = true; effekt("vFx", q.x - cam, q.dir > 0 ? 150 : 410, "Tuut!"); } }
+        // in den Wagen hineinfahren? dann warten
+        if (Math.abs(q.x - van.x) < VAN_L + 24 && Math.abs(ny + q.dir * 40 - SPUR) < VAN_B + 6) ny = q.y;
+        // Abstand zum Vordermann
+        if (quer.some(o => o !== q && o.x === q.x && (o.y - ny) * q.dir > 0 && (o.y - ny) * q.dir < 95)) ny = q.y;
+        q.y = ny;
+        if (q.y < -120 || q.y > 660) { q.el.remove(); quer.splice(i, 1); continue; }
+        q.el.setAttribute("transform", "translate(" + q.x + "," + q.y.toFixed(1) + ") rotate(" + (q.dir > 0 ? 0 : 180) + ")");
+      }
+      // Nina sagt ab und zu etwas
+      if (modus === "spiel") {
+        redeT -= dt;
+        if (redeT <= 0) { redeT = 8 + Math.random() * 5; if (blasen.n.rest <= 0) blasen.n = {text: zufall(VK_NINA), rest: 1.8}; }
+        if (vorne >= ziel - 40) { modus = "da"; endT = 0; blasen.n = {text: "Da wären wir!", rest: 999}; blasen.p = {text: VK_KUNDE, rest: 999, x: ziel + 10, y: 150}; }
+      }
+      if (modus === "da" || modus === "nachschulung") { endT += dt; if (endT > 2.6) beenden(modus === "da"); }
+      anzeige();
+    }
+    zeichne(dt);
+  }
+  function beenden(ok) {
+    modus = "ende";
+    if (ok) {
+      markiere("verkehr");
+      $("vEndtitel").textContent = "Angekommen!";
+      $("vEndtext").textContent = "Nach " + Math.round(zeit) + " Sekunden ist Nina bei der Kundschaft" +
+        (straf ? ", mit " + straf + (straf === 1 ? " Strafzettel" : " Strafzetteln") : ", ganz ohne Strafzettel") +
+        (hupen ? " (und " + hupen + "-mal angehupt)" : "") + ". Die Photovoltaik wartet schon.";
+    } else {
+      $("vEndtitel").textContent = "Ab zur Nachschulung!";
+      $("vEndtext").textContent = "Drei Strafzettel! Die Polizei meint, Nina sollte die Fußgänger und Ampeln vielleicht ein bisschen öfter anschauen. Nochmal?";
+    }
+    $("vEnde").hidden = false; $("vNochmal").focus();
+  }
+  function zeichne(dt) {
+    cam = Math.max(0, Math.min(VK_STRECKE - VW, van.x - 300));
+    $("vWelt").setAttribute("transform", "translate(" + (-cam).toFixed(1) + ",0)");
+    $("vVan").setAttribute("transform", "translate(" + van.x.toFixed(1) + "," + SPUR + ")");
+    if ($("vBremslicht")) $("vBremslicht").setAttribute("opacity", bremse || (!gas && van.v > 0) ? 1 : 0);
+    const vx = van.x - cam;
+    zeichneBlase("vBN", blasen.n, vx + 10, SPUR - 30, dt);
+    zeichneBlase("vBF", blasen.f, (blasen.f.x || 0) - cam, (blasen.f.y || 0) - 10, dt);
+    zeichneBlase("vBP", blasen.p, (blasen.p.x || 0) - cam, (blasen.p.y || 0) - 10, dt);
+  }
+  // Steuerung
+  const GAS = ["ArrowRight", "ArrowUp", "d", "D", "w", "W"], BREMS = ["ArrowLeft", "ArrowDown", "a", "A", "s", "S", " "];
+  function taste(e, an) {
+    if (GAS.includes(e.key)) gas = an;
+    else if (BREMS.includes(e.key)) bremse = an;
+    else return false;
+    return modus === "spiel";
+  }
+  const pedal = (id, setze) => {
+    const b = $(id);
+    b.addEventListener("pointerdown", e => { e.preventDefault(); setze(true); b.classList.add("an"); });
+    const los = () => { setze(false); b.classList.remove("an"); };
+    b.addEventListener("pointerup", los); b.addEventListener("pointercancel", los); b.addEventListener("pointerleave", los);
+  };
+  pedal("vGas", v => gas = v); pedal("vBremse", v => bremse = v);
+  $("vLos").addEventListener("click", start);
+  $("vNochmal").addEventListener("click", start);
+  return {reset, tick, taste};
+})();
+
+// ================= HIER ANPASSEN: Kabelsalat =================
+// Stromkreise: Beschriftung der Sicherung, Kabelfarbe, wo es hinführt
+// art: "licht" (Lampe + Lichtschalter, Kabel in der Decke), "dose" (Steckdosen), "herd", "wama" (Waschmaschine)
+// x: Lage der Lampe bzw. der Steckdosen, sx: Lichtschalter, y: Höhe der Dosen
+const KS_KREISE = [
+  {name: ["Licht", "Hauptraum"], farbe: "#ffb300", art: "licht", x: [330], sx: 70},
+  {name: ["Steckdosen", "Hauptraum"], farbe: "#3b7dd8", art: "dose", x: [70, 250], y: 318},
+  {name: ["Steckdosen", "Küche"], farbe: "#7cc4ff", art: "dose", x: [380, 430], y: 290},
+  {name: ["Herd", "Küche"], farbe: "#e8385f", art: "herd", x: [160], y: 312},
+  {name: ["Licht", "Nebenraum"], farbe: "#3aa65a", art: "licht", x: [730], sx: 612},
+  {name: ["Steckdosen", "Nebenraum"], farbe: "#a05ac8", art: "dose", x: [660, 830], y: 318},
+  {name: ["Licht", "Bad"], farbe: "#f2e14a", art: "licht", x: [1040], sx: 912},
+  {name: ["Steckdose", "Bad"], farbe: "#22a6a0", art: "dose", x: [1130], y: 318},
+  {name: ["Steckdose", "Spiegel"], farbe: "#ff7ab8", art: "dose", x: [1010], y: 230},
+  {name: ["Wasch-", "maschine"], farbe: "#8b5a2b", art: "wama", x: [940], y: 312}
+];
+const KS_NINA = ["So, wo kommt der her…", "Dem Kabel nach!", "Ordnung muss sein.", "Wer hat das so verlegt?", "Gelb oder orange?", "Blau… oder hellblau?"];
+const KS_FALSCH = ["Zisch! Falsch geklemmt!", "Hoppla, verwechselt!", "Autsch, das passt nicht!"];
+const KS_RICHTIG = "Es werde Licht!";
+// ================= ENDE ANPASSEN =================
+
+const KABEL = (() => {
+  const N = KS_KREISE.length;
+  const ENDE_Y = 612, SICH_Y = 664, ABST = 82, X0 = 352;
+  const POS = Array.from({length: N}, (_, k) => X0 + k * ABST);
+  const VX0 = 480;                                  // senkrechter Kanal: Spuren x = VX0 + j*8
+  const DECKE_Y = [80, 88, 96], BODEN_Y = [348, 355, 362, 369, 376, 383, 390];
+  let endePos, sichPos, verb, wahl, modus, t, blasen, endT, redeT, versuche;
+  $("kbBlasen").innerHTML = blaseHTML("kbBN");
+  const steckdose = (x, y) => '<rect x="' + (x - 15) + '" y="' + (y - 15) + '" width="30" height="30" rx="5" fill="#fdfdf8"' + S + '/><circle cx="' + x + '" cy="' + y + '" r="9" fill="#e9e9e4" stroke="#22183a" stroke-width="1.5"/><circle cx="' + (x - 4) + '" cy="' + y + '" r="1.8" fill="#22183a"/><circle cx="' + (x + 4) + '" cy="' + y + '" r="1.8" fill="#22183a"/>';
+  const schalter = x => '<rect x="' + (x - 13) + '" y="216" width="26" height="30" rx="4" fill="#fdfdf8"' + S + '/><rect x="' + (x - 7) + '" y="222" width="14" height="18" rx="2" fill="#e9e9e4" stroke="#22183a" stroke-width="1.5"/><path d="M' + (x - 5) + ' 229h10" stroke="#22183a" stroke-width="1.5"/>';
+  const lampe = (x, id) => '<rect x="' + (x - 8) + '" y="126" width="16" height="12" rx="2" fill="#5a5f7a"' + S + '/>' +
+    '<circle id="' + id + '" cx="' + x + '" cy="150" r="14" fill="#fdfdf8"' + S + '/><path d="M' + (x - 4) + ' 146q4 6 8 0" stroke="#c9b26a" stroke-width="1.5" fill="none"/>';
+  // ---- der Rohbau ----
+  const RAEUME = [[36, 558, "Hauptraum mit Küche"], [584, 860, "Nebenraum"], [886, 1164, "Bad"]];
+  let h = '<rect width="1200" height="820" fill="#5d5480"/>';
+  h += '<g fill="#fff3c4"><circle cx="90" cy="18" r="1.6"/><circle cx="420" cy="12" r="1.4"/><circle cx="1100" cy="20" r="1.6"/></g>';
+  h += '<rect x="20" y="60" width="1160" height="350" fill="url(#kbZiegel)"/>';
+  h += '<rect x="130" y="150" width="130" height="110" fill="#3b3357" stroke="#8d929c" stroke-width="6"/><circle cx="230" cy="180" r="11" fill="#fff3c4"/>';
+  h += '<rect x="660" y="170" width="110" height="100" fill="#3b3357" stroke="#8d929c" stroke-width="6"/>';
+  h += '<rect x="1060" y="150" width="70" height="70" fill="#3b3357" stroke="#8d929c" stroke-width="6"/>';
+  h += '<rect x="10" y="30" width="1180" height="34" fill="url(#kbBeton)" stroke="#22183a" stroke-width="3"/>';
+  h += '<rect x="10" y="400" width="1180" height="34" fill="url(#kbBeton)" stroke="#22183a" stroke-width="3"/>';
+  for (const wx of [10, 558, 860, 1164]) h += '<rect x="' + wx + '" y="62" width="26" height="340" fill="url(#kbBeton)" stroke="#22183a" stroke-width="3"/>';
+  h += '<g stroke="#22183a" stroke-width="2.5" stroke-linejoin="round"><path d="M770 400l30-130M810 400l30-130M776 374h30M782 348h30M788 322h30M794 296h30" fill="none" stroke="#a8703f" stroke-width="5"/>' +
+    '<rect x="270" y="372" width="60" height="28" rx="4" fill="#e6d28a"/><text x="300" y="391" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="10" fill="#5a3825" stroke="none">ZEMENT</text></g>';
+  RAEUME.forEach(r => h += '<text x="' + (r[0] + 14) + '" y="128" font-family="Caveat,cursive" font-size="26" fill="#fff3c4" opacity=".9">' + r[2] + '</text>');
+  // Kabelkanäle
+  h += '<rect x="44" y="72" width="1112" height="32" rx="4" fill="#eef0f3" stroke="#6b7080" stroke-width="2.5"/>';
+  h += '<rect x="44" y="340" width="1112" height="58" rx="4" fill="#eef0f3" stroke="#6b7080" stroke-width="2.5"/>';
+  h += '<rect x="' + (VX0 - 10) + '" y="72" width="' + (N * 8 + 12) + '" height="362" rx="4" fill="#eef0f3" stroke="#6b7080" stroke-width="2.5"/>';
+  // Dosen, Schalter, Herd- und Waschmaschinenanschluss
+  KS_KREISE.forEach(k => {
+    if (k.art === "dose") k.x.forEach(x => h += steckdose(x, k.y));
+    if (k.art === "licht") h += schalter(k.sx);
+    if (k.art === "herd") h += '<rect x="' + (k.x[0] - 22) + '" y="' + (k.y - 20) + '" width="44" height="40" rx="5" fill="#9aa0b5"' + S + '/><g fill="none" stroke="#22183a" stroke-width="2"><circle cx="' + (k.x[0] - 8) + '" cy="' + (k.y - 7) + '" r="5"/><circle cx="' + (k.x[0] + 8) + '" cy="' + (k.y - 7) + '" r="5"/><circle cx="' + (k.x[0] - 8) + '" cy="' + (k.y + 8) + '" r="5"/><circle cx="' + (k.x[0] + 8) + '" cy="' + (k.y + 8) + '" r="5"/></g>';
+    if (k.art === "wama") h += '<rect x="' + (k.x[0] - 20) + '" y="' + (k.y - 20) + '" width="40" height="40" rx="5" fill="#fdfdf8"' + S + '/><circle cx="' + k.x[0] + '" cy="' + (k.y + 3) + '" r="12" fill="#7cc4ff" stroke="#22183a" stroke-width="2"/><path d="M' + (k.x[0] - 14) + ' ' + (k.y - 13) + 'h10" stroke="#22183a" stroke-width="2"/>';
+  });
+  $("kbHaus").innerHTML = h;
+  $("kbDunkel").innerHTML = RAEUME.map((r, i) => '<rect id="kbDunkel' + i + '" x="' + r[0] + '" y="64" width="' + (r[1] - r[0]) + '" height="336" fill="#14102a" opacity=".5" style="transition:opacity .6s"/>').join("") +
+    '<circle id="kbGlow" cx="330" cy="150" r="320" fill="url(#kbGlow)" opacity="0" style="transition:opacity .6s"/>';
+  $("kbLampen").innerHTML = KS_KREISE.filter(k => k.art === "licht").map((k, i) => lampe(k.x[0], i === 0 ? "kbBirne" : "kbBirne" + i)).join("");
+  // ---- Schaltkasten ----
+  $("kbKasten").innerHTML = '<rect x="286" y="518" width="880" height="296" rx="14" fill="#22183a" opacity=".25" transform="translate(6,6)"/>' +
+    '<rect x="286" y="518" width="880" height="296" rx="14" fill="#c9cdd6"' + S + '/>' +
+    '<rect x="304" y="536" width="844" height="262" rx="8" fill="#eef0f3" stroke="#6b7080" stroke-width="2"/>' +
+    '<rect x="318" y="652" width="816" height="12" fill="#9aa0b5" stroke="#6b7080" stroke-width="1.5"/>' +
+    '<text x="1140" y="568" text-anchor="end" font-family="Caveat,cursive" font-size="24" fill="#6b7080">Schaltkasten</text>';
+  $("kbNina").innerHTML = '<g transform="translate(150,808) scale(1.55)">' + figurNina("kb") + '</g>';
+  $("kbArm").setAttribute("transform", "rotate(-60,0,-108)");
+
+  function mischen(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  const r = () => Math.random() - 0.5;
+  function reset() {
+    const idx = Array.from({length: N}, (_, i) => i);
+    do { endePos = mischen(idx); sichPos = mischen(idx); } while (endePos.some((p, i) => p === sichPos[i]));
+    verb = idx.map(() => -1); wahl = -1; modus = "start"; t = 0; endT = 0; redeT = 6; versuche = 0;
+    blasen = {n: {text: "", rest: 0}};
+    // Spuren in den Kanälen jedes Mal neu verteilen: so kreuzen sich die Kabel
+    const vSpur = mischen(idx), dSpur = mischen([0, 1, 2]), bSpur = mischen([0, 1, 2, 3, 4, 5, 6]);
+    let di = 0, bi = 0, o = "";
+    KS_KREISE.forEach((k, i) => {
+      const vx = VX0 + vSpur[i] * 8;
+      const ly = k.art === "licht" ? DECKE_Y[dSpur[di++]] : BODEN_Y[bSpur[bi++]];
+      let d = "";
+      if (k.art === "licht") {
+        const lx = k.x[0], weit = Math.abs(lx - vx) > Math.abs(k.sx - vx) ? lx : k.sx;
+        d += "M" + lx + " 126V" + ly + "M" + k.sx + " 216V" + ly + "M" + weit + " " + ly + "H" + vx;
+      } else {
+        const oy = k.y + (k.art === "dose" ? 15 : 20);
+        k.x.forEach(x => d += "M" + x + " " + oy + "V" + ly);
+        const weit = k.x.reduce((a, b) => Math.abs(b - vx) > Math.abs(a - vx) ? b : a);
+        d += "M" + weit + " " + ly + "H" + vx;
+      }
+      // senkrecht hinunter und unten als Kabelsalat in den Kasten
+      const ex = POS[endePos[i]], mx = 360 + Math.random() * 760, my = 465 + Math.random() * 45;
+      d += "M" + vx + " " + ly + "V430C" + (vx + r() * 360).toFixed(0) + " 520 " + (mx + r() * 300).toFixed(0) + " " + (my - 40) + " " + mx.toFixed(0) + " " + my.toFixed(0) +
+        "S" + (ex + r() * 240).toFixed(0) + " 470 " + ex + " 530V" + (ENDE_Y - 14);
+      const breit = k.art === "herd" ? 6 : 4.5;
+      o += '<path d="' + d + '" stroke="#22183a" stroke-width="' + (breit + 3) + '" fill="none" stroke-linejoin="round" stroke-linecap="round"/>';
+      o += '<path d="' + d + '" stroke="' + k.farbe + '" stroke-width="' + breit + '" fill="none" stroke-linejoin="round" stroke-linecap="round"/>';
+    });
+    $("kbKabel").innerHTML = o;
+    let kl = "";
+    KS_KREISE.forEach((k, i) => {
+      const x = POS[endePos[i]];
+      kl += '<g data-ende="' + i + '"><rect x="' + (x - 38) + '" y="' + (ENDE_Y - 40) + '" width="76" height="60" fill="transparent"/>' +
+        '<rect x="' + (x - 5) + '" y="' + (ENDE_Y - 16) + '" width="10" height="14" rx="2" fill="#c9cdd6" stroke="#22183a" stroke-width="1.5"/>' +
+        '<circle id="kbE' + i + '" cx="' + x + '" cy="' + ENDE_Y + '" r="10" fill="' + k.farbe + '"' + S + '/></g>';
+    });
+    KS_KREISE.forEach((k, i) => {
+      const x = POS[sichPos[i]];
+      kl += '<g data-sich="' + i + '"><rect x="' + (x - 40) + '" y="' + (SICH_Y - 14) + '" width="80" height="140" fill="transparent"/>' +
+        '<rect x="' + (x - 22) + '" y="' + (SICH_Y + 2) + '" width="44" height="70" rx="5" fill="#fdfdf8"' + S + '/>' +
+        '<rect x="' + (x - 6) + '" y="' + (SICH_Y + 22) + '" width="12" height="24" rx="3" fill="#5a5f7a"/><rect id="kbHebel' + i + '" x="' + (x - 6) + '" y="' + (SICH_Y + 34) + '" width="12" height="12" rx="3" fill="#22183a"/>' +
+        '<circle cx="' + x + '" cy="' + SICH_Y + '" r="8" fill="#c9cdd6"' + S + '/>' +
+        '<text x="' + x + '" y="' + (SICH_Y + 92) + '" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#22183a">' + k.name[0] + '</text>' +
+        '<text x="' + x + '" y="' + (SICH_Y + 108) + '" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="12.5" fill="#5a5f7a">' + k.name[1] + '</text></g>';
+    });
+    $("kbKlemmen").innerHTML = kl;
+    $("kbKlemmen").querySelectorAll("[data-ende]").forEach(g => g.addEventListener("pointerdown", e => { e.preventDefault(); tippeEnde(+g.dataset.ende); }));
+    $("kbKlemmen").querySelectorAll("[data-sich]").forEach(g => g.addEventListener("pointerdown", e => { e.preventDefault(); tippeSich(+g.dataset.sich); }));
+    $("kbDunkel0").setAttribute("opacity", .5); $("kbGlow").setAttribute("opacity", 0); $("kbBirne").setAttribute("fill", "#fdfdf8");
+    $("kbFx").innerHTML = "";
+    draehte(); anzeige(); zeichne(0);
+    $("kbHinweis").textContent = "Tippe ein Kabelende im Schaltkasten an."; $("kbHinweis").className = "hinweis";
+    $("kbStart").hidden = false; $("kbEnde").hidden = true;
+  }
+  function start() { reset(); $("kbStart").hidden = true; modus = "spiel"; blasen.n = {text: "Na dann, ran an den Salat!", rest: 2.2}; }
+  function anzeige() {
+    $("kbVerb").textContent = verb.filter(v => v >= 0).length + " / " + N;
+    $("kbFehl").textContent = versuche;
+  }
+  function draehte() {
+    let o = "";
+    verb.forEach((s, i) => {
+      if (s < 0) return;
+      const x1 = POS[endePos[i]], x2 = POS[sichPos[s]], f = KS_KREISE[i].farbe;
+      const d = "M" + x1 + " " + (ENDE_Y + 8) + "C" + x1 + " " + (ENDE_Y + 40) + " " + x2 + " " + (SICH_Y - 40) + " " + x2 + " " + (SICH_Y - 6);
+      o += '<path d="' + d + '" stroke="#22183a" stroke-width="8" fill="none" stroke-linecap="round"/><path d="' + d + '" stroke="' + f + '" stroke-width="4.5" fill="none" stroke-linecap="round"/>';
+    });
+    $("kbDraehte").innerHTML = o;
+    KS_KREISE.forEach((_, i) => $("kbE" + i).classList.toggle("kbWahl", i === wahl));
+  }
+  function tippeEnde(i) {
+    if (modus !== "spiel") return;
+    if (verb[i] >= 0 && wahl !== i) { verb[i] = -1; wahl = i; }
+    else wahl = wahl === i ? -1 : i;
+    $("kbHinweis").textContent = wahl >= 0 ? "Und jetzt die passende Sicherung antippen." : "Tippe ein Kabelende im Schaltkasten an."; $("kbHinweis").className = "hinweis";
+    draehte(); anzeige();
+  }
+  function tippeSich(s) {
+    if (modus !== "spiel" || wahl < 0) return;
+    verb = verb.map(v => v === s ? -1 : v);
+    verb[wahl] = s; wahl = -1;
+    $("kbHinweis").textContent = "Tippe ein Kabelende im Schaltkasten an."; $("kbHinweis").className = "hinweis";
+    draehte(); anzeige();
+    if (verb.every(v => v >= 0)) { modus = "pruefen"; endT = 0; blasen.n = {text: "Dann probieren wir mal…", rest: 1.4}; $("kbHinweis").textContent = "Sicherungen rein…"; }
+  }
+  function pruefen() {
+    const falsch = verb.map((s, i) => s !== i ? i : -1).filter(i => i >= 0);
+    KS_KREISE.forEach((_, i) => $("kbHebel" + i).setAttribute("y", SICH_Y + 22));
+    if (!falsch.length) {
+      modus = "hell"; endT = 0;
+      $("kbDunkel0").setAttribute("opacity", 0); $("kbGlow").setAttribute("opacity", 1); $("kbBirne").setAttribute("fill", "#fff3a0");
+      blasen.n = {text: KS_RICHTIG, rest: 999};
+      $("kbHinweis").textContent = "Alles richtig angeklemmt!"; $("kbHinweis").className = "hinweis gut";
+      return;
+    }
+    versuche++;
+    falsch.forEach((i, n) => {
+      const x = POS[sichPos[verb[i]]];
+      setTimeout(() => { effekt("kbFx", x, SICH_Y - 10, "Zisch!", "#ff7a1a"); effekt("kbFx", x + 14, SICH_Y + 30, "✦", "#ffb300"); }, n * 140);
+      verb[i] = -1;
+    });
+    blasen.n = {text: zufall(KS_FALSCH), rest: 2};
+    $("kbHinweis").textContent = (falsch.length === 1 ? "Ein Kabel war" : falsch.length + " Kabel waren") + " falsch und " + (falsch.length === 1 ? "ist" : "sind") + " wieder abgesprungen. Die richtigen bleiben dran."; $("kbHinweis").className = "hinweis falsch";
+    let n = 0; const fl = setInterval(() => { $("kbBirne").setAttribute("fill", n % 2 ? "#fdfdf8" : "#fff3a0"); if (++n > 5) { clearInterval(fl); $("kbBirne").setAttribute("fill", "#fdfdf8"); } }, 90);
+    setTimeout(() => KS_KREISE.forEach((_, i) => { if (verb[i] < 0) $("kbHebel" + i).setAttribute("y", SICH_Y + 34); }), 600);
+    modus = "spiel"; draehte(); anzeige();
+  }
+  function tick(dt) {
+    t += dt;
+    if (modus === "spiel") {
+      redeT -= dt;
+      if (redeT <= 0) { redeT = 9 + Math.random() * 5; if (blasen.n.rest <= 0) blasen.n = {text: zufall(KS_NINA), rest: 1.8}; }
+    } else if (modus === "pruefen") {
+      endT += dt; if (endT > 1) pruefen();
+    } else if (modus === "hell") {
+      endT += dt;
+      if (endT > 2.4) {
+        modus = "ende"; markiere("kabel");
+        $("kbEndtext").textContent = "Nina hat alle " + N + " Kabel richtig angeklemmt" + (versuche ? ", nach " + versuche + (versuche === 1 ? " Fehlversuch" : " Fehlversuchen") : ", gleich beim ersten Versuch") + ". Im Hauptraum brennt Licht, die Baustelle kann weitergehen!";
+        $("kbEnde").hidden = false; $("kbNochmal").focus();
+      }
+    }
+    zeichne(dt);
+  }
+  function zeichne(dt) { zeichneBlase("kbBN", blasen.n, 190, 808 - 150 * 1.55 - 20, dt, 10, 1190); }
+  $("kbLos").addEventListener("click", start);
+  $("kbNochmal").addEventListener("click", start);
+  return {reset, tick, taste() { return false; }};
+})();
+
+// =============== Seiten und Hauptschleife ===============
+const TITEL = {verkehr: ["Überleben im Straßenverkehr", 1], kabel: ["Kabelsalat", 2]};
+const SPIELE = {verkehr: VERKEHR, kabel: KABEL};
+const SPEICHER = "super-nina-bros-v1";
+let geschafft = {};
+try { geschafft = JSON.parse(localStorage.getItem(SPEICHER)) || {}; } catch (e) {}
+function markiere(k) { geschafft[k] = true; try { localStorage.setItem(SPEICHER, JSON.stringify(geschafft)); } catch (e) {} haekchen(); }
+function haekchen() {
+  document.querySelectorAll(".kap[data-ziel]").forEach(b => {
+    const txt = b.querySelector(".txt");
+    if (SPIELE[b.dataset.ziel]) txt.textContent = geschafft[b.dataset.ziel] ? "✓ geschafft" : "";
+  });
+}
+let aktiv = "titel", letzte = 0;
+function zeige(name) {
+  aktiv = name;
+  document.querySelectorAll("[data-v]").forEach(x => x.classList.toggle("an", x.dataset.v === name));
+  $("kopf").hidden = !TITEL[name];
+  if (TITEL[name]) {
+    $("kopfTitel").textContent = TITEL[name][0];
+    $("kopfUnter").textContent = "Super Nina Bros. · Abenteuer " + TITEL[name][1] + " von 3";
+    SPIELE[name].reset();
+  }
+  scrollTo({top: 0});
+}
+$("zuAbenteuern").addEventListener("click", () => zeige("menu"));
+$("zumTitel").addEventListener("click", () => zeige("titel"));
+$("zurueck").addEventListener("click", () => zeige("menu"));
+document.querySelectorAll("[data-ueber]").forEach(b => b.addEventListener("click", () => zeige("menu")));
+document.querySelectorAll(".kap[data-ziel]").forEach(b => {
+  if (!SPIELE[b.dataset.ziel]) return;
+  b.disabled = false;
+  b.addEventListener("click", () => zeige(b.dataset.ziel));
+});
+addEventListener("keydown", e => { if (SPIELE[aktiv] && SPIELE[aktiv].taste(e, true)) e.preventDefault(); });
+addEventListener("keyup", e => { if (SPIELE[aktiv] && SPIELE[aktiv].taste(e, false)) e.preventDefault(); });
+function schleife(t) {
+  const dt = Math.min(0.05, (t - letzte) / 1000 || 0);
+  letzte = t;
+  if (SPIELE[aktiv]) SPIELE[aktiv].tick(dt);
+  requestAnimationFrame(schleife);
+}
+haekchen();
+requestAnimationFrame(schleife);
+}
+</script>
+</body>
+</html>
